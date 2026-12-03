@@ -87,6 +87,10 @@ definitions:
           encryptionRequired:
             description: Describes whether connections must support end-to-end encryption on both sides of the connection. Read-only property, set at create.
             type: boolean
+          disabled:
+            description: Whether the service is disabled. Identities don't see a disabled service through service policies, and no new circuits or terminators can be created for it.
+            type: boolean
+            x-omitempty: false
           postureQueries:
             type: array
             items:

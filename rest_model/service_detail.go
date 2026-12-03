@@ -54,6 +54,9 @@ type ServiceDetail struct {
 	// Required: true
 	Configs []string `json:"configs"`
 
+	// Whether the service is disabled. Identities don't see a disabled service through service policies, and no new circuits or terminators can be created for it.
+	Disabled bool `json:"disabled"`
+
 	// Describes whether connections must support end-to-end encryption on both sides of the connection. Read-only property, set at create.
 	// Required: true
 	EncryptionRequired *bool `json:"encryptionRequired"`
@@ -98,6 +101,8 @@ func (m *ServiceDetail) UnmarshalJSON(raw []byte) error {
 
 		Configs []string `json:"configs"`
 
+		Disabled bool `json:"disabled"`
+
 		EncryptionRequired *bool `json:"encryptionRequired"`
 
 		MaxIdleTimeMillis *int64 `json:"maxIdleTimeMillis"`
@@ -119,6 +124,8 @@ func (m *ServiceDetail) UnmarshalJSON(raw []byte) error {
 	m.Config = dataAO1.Config
 
 	m.Configs = dataAO1.Configs
+
+	m.Disabled = dataAO1.Disabled
 
 	m.EncryptionRequired = dataAO1.EncryptionRequired
 
@@ -151,6 +158,8 @@ func (m ServiceDetail) MarshalJSON() ([]byte, error) {
 
 		Configs []string `json:"configs"`
 
+		Disabled bool `json:"disabled"`
+
 		EncryptionRequired *bool `json:"encryptionRequired"`
 
 		MaxIdleTimeMillis *int64 `json:"maxIdleTimeMillis"`
@@ -169,6 +178,8 @@ func (m ServiceDetail) MarshalJSON() ([]byte, error) {
 	dataAO1.Config = m.Config
 
 	dataAO1.Configs = m.Configs
+
+	dataAO1.Disabled = m.Disabled
 
 	dataAO1.EncryptionRequired = m.EncryptionRequired
 
