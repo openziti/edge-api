@@ -15,7 +15,7 @@ info:
         name: Apache 2.0
         url: https://www.apache.org/licenses/LICENSE-2.0.html
     title: Ziti Edge Management
-    version: 0.36.0
+    version: 0.37.0
 host: demo.ziti.dev
 basePath: /edge/management/v1
 paths:
@@ -27753,6 +27753,10 @@ definitions:
                 items:
                     type: string
                 type: array
+            disabled:
+                description: Whether the service is disabled. Identities don't see a disabled service through service policies, and no new circuits or terminators can be created for it.
+                type: boolean
+                x-nullable: true
             encryptionRequired:
                 description: Describes whether connections must support end-to-end encryption on both sides of the connection.
                 type: boolean
@@ -27787,6 +27791,10 @@ definitions:
                     items:
                         type: string
                     type: array
+                disabled:
+                    description: Whether the service is disabled. Identities don't see a disabled service through service policies, and no new circuits or terminators can be created for it.
+                    type: boolean
+                    x-omitempty: false
                 encryptionRequired:
                     description: Describes whether connections must support end-to-end encryption on both sides of the connection. Read-only property, set at create.
                     type: boolean
@@ -27900,6 +27908,10 @@ definitions:
                 items:
                     type: string
                 type: array
+            disabled:
+                description: Whether the service is disabled. Identities don't see a disabled service through service policies, and no new circuits or terminators can be created for it.
+                type: boolean
+                x-nullable: true
             encryptionRequired:
                 description: Describes whether connections must support end-to-end encryption on both sides of the connection. Read-only property, set at create.
                 type: boolean
@@ -28019,6 +28031,10 @@ definitions:
                 items:
                     type: string
                 type: array
+            disabled:
+                description: Whether the service is disabled. Identities don't see a disabled service through service policies, and no new circuits or terminators can be created for it.
+                type: boolean
+                x-nullable: true
             encryptionRequired:
                 description: Describes whether connections must support end-to-end encryption on both sides of the connection. Read-only property, set at create.
                 type: boolean

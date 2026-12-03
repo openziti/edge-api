@@ -366,6 +366,10 @@ definitions:
       encryptionRequired:
         type: boolean
         description: Describes whether connections must support end-to-end encryption on both sides of the connection.
+      disabled:
+        type: boolean
+        x-nullable: true
+        description: Whether the service is disabled. Identities don't see a disabled service through service policies, and no new circuits or terminators can be created for it.
       tags:
         $ref: '../shared/base-entity.yml#/definitions/tags'
   serviceUpdate:
@@ -390,6 +394,10 @@ definitions:
       encryptionRequired:
         type: boolean
         description: Describes whether connections must support end-to-end encryption on both sides of the connection. Read-only property, set at create.
+      disabled:
+        type: boolean
+        x-nullable: true
+        description: Whether the service is disabled. Identities don't see a disabled service through service policies, and no new circuits or terminators can be created for it.
       tags:
         $ref: '../shared/base-entity.yml#/definitions/tags'
   servicePatch:
@@ -412,5 +420,9 @@ definitions:
       encryptionRequired:
         type: boolean
         description: Describes whether connections must support end-to-end encryption on both sides of the connection. Read-only property, set at create.
+      disabled:
+        type: boolean
+        x-nullable: true
+        description: Whether the service is disabled. Identities don't see a disabled service through service policies, and no new circuits or terminators can be created for it.
       tags:
         $ref: '../shared/base-entity.yml#/definitions/tags'

@@ -64,7 +64,7 @@ func init() {
       "name": "Apache 2.0",
       "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
     },
-    "version": "0.36.0"
+    "version": "0.37.0"
   },
   "host": "demo.ziti.dev",
   "basePath": "/edge/client/v1",
@@ -10475,6 +10475,11 @@ func init() {
                 "type": "string"
               }
             },
+            "disabled": {
+              "description": "Whether the service is disabled. Identities don't see a disabled service through service policies, and no new circuits or terminators can be created for it.",
+              "type": "boolean",
+              "x-omitempty": false
+            },
             "encryptionRequired": {
               "description": "Describes whether connections must support end-to-end encryption on both sides of the connection. Read-only property, set at create.",
               "type": "boolean"
@@ -10530,6 +10535,11 @@ func init() {
             "type": "string"
           }
         },
+        "disabled": {
+          "description": "Whether the service is disabled. Identities don't see a disabled service through service policies, and no new circuits or terminators can be created for it.",
+          "type": "boolean",
+          "x-nullable": true
+        },
         "encryptionRequired": {
           "description": "Describes whether connections must support end-to-end encryption on both sides of the connection. Read-only property, set at create.",
           "type": "boolean"
@@ -10565,6 +10575,11 @@ func init() {
           "items": {
             "type": "string"
           }
+        },
+        "disabled": {
+          "description": "Whether the service is disabled. Identities don't see a disabled service through service policies, and no new circuits or terminators can be created for it.",
+          "type": "boolean",
+          "x-nullable": true
         },
         "encryptionRequired": {
           "description": "Describes whether connections must support end-to-end encryption on both sides of the connection. Read-only property, set at create.",
@@ -10940,7 +10955,7 @@ func init() {
       "name": "Apache 2.0",
       "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
     },
-    "version": "0.36.0"
+    "version": "0.37.0"
   },
   "host": "demo.ziti.dev",
   "basePath": "/edge/client/v1",
@@ -21436,6 +21451,11 @@ func init() {
                 "type": "string"
               }
             },
+            "disabled": {
+              "description": "Whether the service is disabled. Identities don't see a disabled service through service policies, and no new circuits or terminators can be created for it.",
+              "type": "boolean",
+              "x-omitempty": false
+            },
             "encryptionRequired": {
               "description": "Describes whether connections must support end-to-end encryption on both sides of the connection. Read-only property, set at create.",
               "type": "boolean"
@@ -21491,6 +21511,11 @@ func init() {
             "type": "string"
           }
         },
+        "disabled": {
+          "description": "Whether the service is disabled. Identities don't see a disabled service through service policies, and no new circuits or terminators can be created for it.",
+          "type": "boolean",
+          "x-nullable": true
+        },
         "encryptionRequired": {
           "description": "Describes whether connections must support end-to-end encryption on both sides of the connection. Read-only property, set at create.",
           "type": "boolean"
@@ -21526,6 +21551,11 @@ func init() {
           "items": {
             "type": "string"
           }
+        },
+        "disabled": {
+          "description": "Whether the service is disabled. Identities don't see a disabled service through service policies, and no new circuits or terminators can be created for it.",
+          "type": "boolean",
+          "x-nullable": true
         },
         "encryptionRequired": {
           "description": "Describes whether connections must support end-to-end encryption on both sides of the connection. Read-only property, set at create.",

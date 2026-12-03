@@ -47,6 +47,9 @@ type ServiceUpdate struct {
 	// configs
 	Configs []string `json:"configs"`
 
+	// Whether the service is disabled. Identities don't see a disabled service through service policies, and no new circuits or terminators can be created for it.
+	Disabled *bool `json:"disabled,omitempty"`
+
 	// Describes whether connections must support end-to-end encryption on both sides of the connection. Read-only property, set at create.
 	EncryptionRequired bool `json:"encryptionRequired,omitempty"`
 
