@@ -39,14 +39,20 @@ import (
 	"github.com/go-openapi/validate"
 )
 
-// RevocationCreate A Revocation creation request
+// RevocationCreate A Revocation creation request. The JTI, IDENTITY, and API_SESSION types require id. The CERTFP type takes either certPem with an optional expiresAt, or id and expiresAt.
 //
 // swagger:model revocationCreate
 type RevocationCreate struct {
 
-	// id
-	// Required: true
-	ID *string `json:"id"`
+	// A single PEM encoded certificate to revoke. Only valid for the CERTFP type. The Revocation id is the certificate's SHA-1 fingerprint and it expires at expiresAt, or at the certificate's NotAfter time when expiresAt is not set.
+	CertPem string `json:"certPem,omitempty"`
+
+	// The time the Revocation expires. Only valid for the CERTFP type. Required with id and optional with certPem.
+	// Format: date-time
+	ExpiresAt strfmt.DateTime `json:"expiresAt,omitempty"`
+
+	// The id of the revoked subject. For the JTI type it is the jti claim of the token. For the IDENTITY type it is the identity id. For the API_SESSION type it is the API session id. For the CERTFP type it is the SHA-1 fingerprint of the certificate and requires expiresAt.
+	ID *string `json:"id,omitempty"`
 
 	// tags
 	Tags *Tags `json:"tags,omitempty"`
@@ -60,7 +66,7 @@ type RevocationCreate struct {
 func (m *RevocationCreate) Validate(formats strfmt.Registry) error {
 	var res []error
 
-	if err := m.validateID(formats); err != nil {
+	if err := m.validateExpiresAt(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -78,9 +84,12 @@ func (m *RevocationCreate) Validate(formats strfmt.Registry) error {
 	return nil
 }
 
-func (m *RevocationCreate) validateID(formats strfmt.Registry) error {
+func (m *RevocationCreate) validateExpiresAt(formats strfmt.Registry) error {
+	if swag.IsZero(m.ExpiresAt) { // not required
+		return nil
+	}
 
-	if err := validate.Required("id", "body", m.ID); err != nil {
+	if err := validate.FormatOf("expiresAt", "body", "date-time", m.ExpiresAt.String(), formats); err != nil {
 		return err
 	}
 
