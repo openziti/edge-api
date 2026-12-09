@@ -53,6 +53,7 @@ import (
 	"github.com/openziti/edge-api/rest_management_api_server/operations/identity"
 	"github.com/openziti/edge-api/rest_management_api_server/operations/informational"
 	"github.com/openziti/edge-api/rest_management_api_server/operations/posture_checks"
+	"github.com/openziti/edge-api/rest_management_api_server/operations/posture_provider"
 	"github.com/openziti/edge-api/rest_management_api_server/operations/revocation"
 	"github.com/openziti/edge-api/rest_management_api_server/operations/role_attributes"
 	"github.com/openziti/edge-api/rest_management_api_server/operations/router"
@@ -139,6 +140,14 @@ func configureAPI(api *operations.ZitiEdgeManagementAPI) http.Handler {
 			_ = principal
 
 			return middleware.NotImplemented("operation current_api_session.DeleteCurrentAPISession has not yet been implemented")
+		})
+	}
+	if api.PostureProviderAddPostureProviderIdentityMappingsHandler == nil {
+		api.PostureProviderAddPostureProviderIdentityMappingsHandler = posture_provider.AddPostureProviderIdentityMappingsHandlerFunc(func(params posture_provider.AddPostureProviderIdentityMappingsParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation posture_provider.AddPostureProviderIdentityMappings has not yet been implemented")
 		})
 	}
 	if api.IdentityAssociateIdentitysServiceConfigsHandler == nil {
@@ -282,6 +291,14 @@ func configureAPI(api *operations.ZitiEdgeManagementAPI) http.Handler {
 			_ = principal
 
 			return middleware.NotImplemented("operation posture_checks.CreatePostureCheck has not yet been implemented")
+		})
+	}
+	if api.PostureProviderCreatePostureProviderHandler == nil {
+		api.PostureProviderCreatePostureProviderHandler = posture_provider.CreatePostureProviderHandlerFunc(func(params posture_provider.CreatePostureProviderParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation posture_provider.CreatePostureProvider has not yet been implemented")
 		})
 	}
 	if api.RevocationCreateRevocationHandler == nil {
@@ -466,6 +483,14 @@ func configureAPI(api *operations.ZitiEdgeManagementAPI) http.Handler {
 			_ = principal
 
 			return middleware.NotImplemented("operation posture_checks.DeletePostureCheck has not yet been implemented")
+		})
+	}
+	if api.PostureProviderDeletePostureProviderHandler == nil {
+		api.PostureProviderDeletePostureProviderHandler = posture_provider.DeletePostureProviderHandlerFunc(func(params posture_provider.DeletePostureProviderParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation posture_provider.DeletePostureProvider has not yet been implemented")
 		})
 	}
 	if api.RouterDeleteRouterHandler == nil {
@@ -682,6 +707,14 @@ func configureAPI(api *operations.ZitiEdgeManagementAPI) http.Handler {
 			_ = principal
 
 			return middleware.NotImplemented("operation posture_checks.DetailPostureCheckType has not yet been implemented")
+		})
+	}
+	if api.PostureProviderDetailPostureProviderHandler == nil {
+		api.PostureProviderDetailPostureProviderHandler = posture_provider.DetailPostureProviderHandlerFunc(func(params posture_provider.DetailPostureProviderParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation posture_provider.DetailPostureProvider has not yet been implemented")
 		})
 	}
 	if api.RevocationDetailRevocationHandler == nil {
@@ -1200,6 +1233,22 @@ func configureAPI(api *operations.ZitiEdgeManagementAPI) http.Handler {
 			return middleware.NotImplemented("operation posture_checks.ListPostureChecks has not yet been implemented")
 		})
 	}
+	if api.PostureProviderListPostureProviderIdentityMappingsHandler == nil {
+		api.PostureProviderListPostureProviderIdentityMappingsHandler = posture_provider.ListPostureProviderIdentityMappingsHandlerFunc(func(params posture_provider.ListPostureProviderIdentityMappingsParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation posture_provider.ListPostureProviderIdentityMappings has not yet been implemented")
+		})
+	}
+	if api.PostureProviderListPostureProvidersHandler == nil {
+		api.PostureProviderListPostureProvidersHandler = posture_provider.ListPostureProvidersHandlerFunc(func(params posture_provider.ListPostureProvidersParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation posture_provider.ListPostureProviders has not yet been implemented")
+		})
+	}
 	if api.RevocationListRevocationsHandler == nil {
 		api.RevocationListRevocationsHandler = revocation.ListRevocationsHandlerFunc(func(params revocation.ListRevocationsParams, principal any) middleware.Responder {
 			_ = params
@@ -1500,6 +1549,14 @@ func configureAPI(api *operations.ZitiEdgeManagementAPI) http.Handler {
 			return middleware.NotImplemented("operation posture_checks.PatchPostureCheck has not yet been implemented")
 		})
 	}
+	if api.PostureProviderPatchPostureProviderHandler == nil {
+		api.PostureProviderPatchPostureProviderHandler = posture_provider.PatchPostureProviderHandlerFunc(func(params posture_provider.PatchPostureProviderParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation posture_provider.PatchPostureProvider has not yet been implemented")
+		})
+	}
 	if api.RouterPatchRouterHandler == nil {
 		api.RouterPatchRouterHandler = router.PatchRouterHandlerFunc(func(params router.PatchRouterParams, principal any) middleware.Responder {
 			_ = params
@@ -1580,12 +1637,28 @@ func configureAPI(api *operations.ZitiEdgeManagementAPI) http.Handler {
 			return middleware.NotImplemented("operation identity.RemoveIdentityMfa has not yet been implemented")
 		})
 	}
+	if api.PostureProviderRemovePostureProviderIdentityMappingsHandler == nil {
+		api.PostureProviderRemovePostureProviderIdentityMappingsHandler = posture_provider.RemovePostureProviderIdentityMappingsHandlerFunc(func(params posture_provider.RemovePostureProviderIdentityMappingsParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation posture_provider.RemovePostureProviderIdentityMappings has not yet been implemented")
+		})
+	}
 	if api.AuthenticatorRequestExtendAuthenticatorHandler == nil {
 		api.AuthenticatorRequestExtendAuthenticatorHandler = authenticator.RequestExtendAuthenticatorHandlerFunc(func(params authenticator.RequestExtendAuthenticatorParams, principal any) middleware.Responder {
 			_ = params
 			_ = principal
 
 			return middleware.NotImplemented("operation authenticator.RequestExtendAuthenticator has not yet been implemented")
+		})
+	}
+	if api.PostureProviderSetPostureProviderIdentityMappingsHandler == nil {
+		api.PostureProviderSetPostureProviderIdentityMappingsHandler = posture_provider.SetPostureProviderIdentityMappingsHandlerFunc(func(params posture_provider.SetPostureProviderIdentityMappingsParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation posture_provider.SetPostureProviderIdentityMappings has not yet been implemented")
 		})
 	}
 	if api.AuthPolicyUpdateAuthPolicyHandler == nil {
@@ -1690,6 +1763,14 @@ func configureAPI(api *operations.ZitiEdgeManagementAPI) http.Handler {
 			_ = principal
 
 			return middleware.NotImplemented("operation posture_checks.UpdatePostureCheck has not yet been implemented")
+		})
+	}
+	if api.PostureProviderUpdatePostureProviderHandler == nil {
+		api.PostureProviderUpdatePostureProviderHandler = posture_provider.UpdatePostureProviderHandlerFunc(func(params posture_provider.UpdatePostureProviderParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation posture_provider.UpdatePostureProvider has not yet been implemented")
 		})
 	}
 	if api.RouterUpdateRouterHandler == nil {

@@ -1,0 +1,657 @@
+---
+paths:
+  posture-providers:
+    get:
+      summary: List posture providers
+      description: Retrieves a list of posture providers. Requires the posture-provider read permission.
+      security:
+        - ztSession: [ ]
+        - oauth2: [ openid ]
+      tags:
+        - Posture Provider
+      operationId: listPostureProviders
+      parameters:
+        - $ref: '../shared/parameters.yml#/limit'
+        - $ref: '../shared/parameters.yml#/offset'
+        - $ref: '../shared/parameters.yml#/filter'
+      responses:
+        '200':
+          $ref: '#/responses/listPostureProviders'
+        '400':
+          $ref: '../shared/standard-responses.yml#/responses/badRequestResponse'
+        '401':
+          $ref: '../shared/standard-responses.yml#/responses/unauthorizedResponse'
+        '429':
+          $ref: '../shared/standard-responses.yml#/responses/rateLimitedResponse'
+        '503':
+          $ref: '../shared/standard-responses.yml#/responses/serverUnavailableResponse'
+
+    post:
+      summary: Creates a posture provider
+      description: |
+        Creates a posture provider. Requires the posture-provider create permission. A provider's credentials are
+        named by credentialRef and resolved from controller configuration, so whoever can create or update a provider
+        can direct those credentials to any endpoint.
+      security:
+        - ztSession: [ ]
+        - oauth2: [ openid ]
+      tags:
+        - Posture Provider
+      operationId: createPostureProvider
+      parameters:
+        - name: postureProvider
+          in: body
+          required: true
+          description: A posture provider to create
+          schema:
+            $ref: '#/definitions/postureProviderCreate'
+      responses:
+        '201':
+          $ref: '../shared/standard-responses.yml#/responses/createResponse'
+        '400':
+          $ref: '../shared/standard-responses.yml#/responses/badRequestResponse'
+        '401':
+          $ref: '../shared/standard-responses.yml#/responses/unauthorizedResponse'
+        '429':
+          $ref: '../shared/standard-responses.yml#/responses/rateLimitedResponse'
+        '503':
+          $ref: '../shared/standard-responses.yml#/responses/serverUnavailableResponse'
+
+  posture-providers-id:
+    parameters:
+      - $ref: '../shared/parameters.yml#/id'
+    get:
+      summary: Retrieves a single posture provider
+      description: Retrieves a single posture provider by id. Requires the posture-provider read permission.
+      security:
+        - ztSession: [ ]
+        - oauth2: [ openid ]
+      tags:
+        - Posture Provider
+      operationId: detailPostureProvider
+      responses:
+        '200':
+          $ref: '#/responses/detailPostureProvider'
+        '401':
+          $ref: '../shared/standard-responses.yml#/responses/unauthorizedResponse'
+        '404':
+          $ref: '../shared/standard-responses.yml#/responses/notFoundResponse'
+        '429':
+          $ref: '../shared/standard-responses.yml#/responses/rateLimitedResponse'
+        '503':
+          $ref: '../shared/standard-responses.yml#/responses/serverUnavailableResponse'
+
+    put:
+      summary: Update all fields on a posture provider
+      description: |
+        Update all fields on a posture provider by id. Requires the posture-provider update permission. System-managed
+        fields are not affected.
+      security:
+        - ztSession: [ ]
+        - oauth2: [ openid ]
+      tags:
+        - Posture Provider
+      operationId: updatePostureProvider
+      parameters:
+        - name: postureProvider
+          in: body
+          required: true
+          description: A posture provider update object
+          schema:
+            $ref: '#/definitions/postureProviderUpdate'
+      responses:
+        '200':
+          $ref: '../shared/standard-responses.yml#/responses/updateResponse'
+        '400':
+          $ref: '../shared/standard-responses.yml#/responses/badRequestResponse'
+        '401':
+          $ref: '../shared/standard-responses.yml#/responses/unauthorizedResponse'
+        '404':
+          $ref: '../shared/standard-responses.yml#/responses/notFoundResponse'
+        '429':
+          $ref: '../shared/standard-responses.yml#/responses/rateLimitedResponse'
+        '503':
+          $ref: '../shared/standard-responses.yml#/responses/serverUnavailableResponse'
+
+    patch:
+      summary: Update the supplied fields on a posture provider
+      description: |
+        Update only the supplied fields on a posture provider by id. Requires the posture-provider update permission.
+        System-managed fields are not affected.
+      security:
+        - ztSession: [ ]
+        - oauth2: [ openid ]
+      tags:
+        - Posture Provider
+      operationId: patchPostureProvider
+      parameters:
+        - name: postureProvider
+          in: body
+          required: true
+          description: A posture provider patch object
+          schema:
+            $ref: '#/definitions/postureProviderPatch'
+      responses:
+        '200':
+          $ref: '../shared/standard-responses.yml#/responses/patchResponse'
+        '400':
+          $ref: '../shared/standard-responses.yml#/responses/badRequestResponse'
+        '401':
+          $ref: '../shared/standard-responses.yml#/responses/unauthorizedResponse'
+        '404':
+          $ref: '../shared/standard-responses.yml#/responses/notFoundResponse'
+        '429':
+          $ref: '../shared/standard-responses.yml#/responses/rateLimitedResponse'
+        '503':
+          $ref: '../shared/standard-responses.yml#/responses/serverUnavailableResponse'
+
+    delete:
+      summary: Delete a posture provider
+      description: Delete a posture provider by id, along with its identity mappings. Requires the posture-provider delete permission.
+      security:
+        - ztSession: [ ]
+        - oauth2: [ openid ]
+      tags:
+        - Posture Provider
+      operationId: deletePostureProvider
+      responses:
+        '200':
+          $ref: '../shared/standard-responses.yml#/responses/deleteResponse'
+        '400':
+          $ref: '../shared/standard-responses.yml#/responses/badRequestResponse'
+        '401':
+          $ref: '../shared/standard-responses.yml#/responses/unauthorizedResponse'
+        '404':
+          $ref: '../shared/standard-responses.yml#/responses/notFoundResponse'
+        '409':
+          $ref: '../shared/standard-responses.yml#/responses/cannotDeleteReferencedResourceResponse'
+        '429':
+          $ref: '../shared/standard-responses.yml#/responses/rateLimitedResponse'
+        '503':
+          $ref: '../shared/standard-responses.yml#/responses/serverUnavailableResponse'
+
+  posture-providers-id-identity-mappings:
+    parameters:
+      - $ref: '../shared/parameters.yml#/id'
+    get:
+      summary: List a posture provider's identity mappings
+      description: |
+        Lists the identity mappings of a posture provider, ordered by identity id. Supports equality lookups by
+        identityId or externalId; the general filter language is not supported. Requires the posture-provider read
+        permission.
+      security:
+        - ztSession: [ ]
+        - oauth2: [ openid ]
+      tags:
+        - Posture Provider
+      operationId: listPostureProviderIdentityMappings
+      parameters:
+        - $ref: '../shared/parameters.yml#/limit'
+        - $ref: '../shared/parameters.yml#/offset'
+        - name: identityId
+          in: query
+          type: string
+          required: false
+          description: Return only the mapping for this identity id
+        - name: externalId
+          in: query
+          type: string
+          required: false
+          description: Return only the mapping for this external id
+      responses:
+        '200':
+          $ref: '#/responses/listPostureProviderIdentityMappings'
+        '400':
+          $ref: '../shared/standard-responses.yml#/responses/badRequestResponse'
+        '401':
+          $ref: '../shared/standard-responses.yml#/responses/unauthorizedResponse'
+        '404':
+          $ref: '../shared/standard-responses.yml#/responses/notFoundResponse'
+        '429':
+          $ref: '../shared/standard-responses.yml#/responses/rateLimitedResponse'
+        '503':
+          $ref: '../shared/standard-responses.yml#/responses/serverUnavailableResponse'
+
+    put:
+      summary: Replace a posture provider's identity mappings
+      description: |
+        Replaces the posture provider's identity mappings with the supplied set. The request is refused if it
+        carries more than 10000 entries; larger sets are managed with add and remove.
+        Requires the posture-provider update permission. An identity is judged by the posture of the device its
+        external id names, so whoever can change mappings can give an identity another device's posture.
+      security:
+        - ztSession: [ ]
+        - oauth2: [ openid ]
+      tags:
+        - Posture Provider
+      operationId: setPostureProviderIdentityMappings
+      parameters:
+        - name: identityMappings
+          in: body
+          required: true
+          description: The complete set of identity mappings
+          schema:
+            $ref: '#/definitions/postureProviderIdentityMappingList'
+      responses:
+        '200':
+          $ref: '../shared/standard-responses.yml#/responses/emptyResponse'
+        '400':
+          $ref: '../shared/standard-responses.yml#/responses/badRequestResponse'
+        '401':
+          $ref: '../shared/standard-responses.yml#/responses/unauthorizedResponse'
+        '404':
+          $ref: '../shared/standard-responses.yml#/responses/notFoundResponse'
+        '429':
+          $ref: '../shared/standard-responses.yml#/responses/rateLimitedResponse'
+        '503':
+          $ref: '../shared/standard-responses.yml#/responses/serverUnavailableResponse'
+
+  posture-providers-id-identity-mappings-add:
+    parameters:
+      - $ref: '../shared/parameters.yml#/id'
+    post:
+      summary: Add or update identity mappings on a posture provider
+      description: |
+        Adds the supplied identity mappings, replacing the external id of any identity already mapped. The request
+        is refused if it carries more than 10000 entries. Requires the posture-provider update permission. An identity is judged by the posture of the device its external id
+        names, so whoever can change mappings can give an identity another device's posture.
+      security:
+        - ztSession: [ ]
+        - oauth2: [ openid ]
+      tags:
+        - Posture Provider
+      operationId: addPostureProviderIdentityMappings
+      parameters:
+        - name: identityMappings
+          in: body
+          required: true
+          description: The identity mappings to add or update
+          schema:
+            $ref: '#/definitions/postureProviderIdentityMappingList'
+      responses:
+        '200':
+          $ref: '../shared/standard-responses.yml#/responses/emptyResponse'
+        '400':
+          $ref: '../shared/standard-responses.yml#/responses/badRequestResponse'
+        '401':
+          $ref: '../shared/standard-responses.yml#/responses/unauthorizedResponse'
+        '404':
+          $ref: '../shared/standard-responses.yml#/responses/notFoundResponse'
+        '429':
+          $ref: '../shared/standard-responses.yml#/responses/rateLimitedResponse'
+        '503':
+          $ref: '../shared/standard-responses.yml#/responses/serverUnavailableResponse'
+
+  posture-providers-id-identity-mappings-remove:
+    parameters:
+      - $ref: '../shared/parameters.yml#/id'
+    post:
+      summary: Remove identity mappings from a posture provider
+      description: |
+        Removes the mappings of the supplied identities. Identities that are not mapped are ignored. The request is
+        refused if it carries more than 10000 identities. Requires the posture-provider update permission.
+      security:
+        - ztSession: [ ]
+        - oauth2: [ openid ]
+      tags:
+        - Posture Provider
+      operationId: removePostureProviderIdentityMappings
+      parameters:
+        - name: identityMappings
+          in: body
+          required: true
+          description: The identities whose mappings to remove
+          schema:
+            $ref: '#/definitions/postureProviderIdentityMappingRemove'
+      responses:
+        '200':
+          $ref: '../shared/standard-responses.yml#/responses/emptyResponse'
+        '400':
+          $ref: '../shared/standard-responses.yml#/responses/badRequestResponse'
+        '401':
+          $ref: '../shared/standard-responses.yml#/responses/unauthorizedResponse'
+        '404':
+          $ref: '../shared/standard-responses.yml#/responses/notFoundResponse'
+        '429':
+          $ref: '../shared/standard-responses.yml#/responses/rateLimitedResponse'
+        '503':
+          $ref: '../shared/standard-responses.yml#/responses/serverUnavailableResponse'
+
+responses:
+  listPostureProviders:
+    description: A list of posture providers
+    schema:
+      $ref: '#/definitions/listPostureProvidersEnvelope'
+  detailPostureProvider:
+    description: A single posture provider
+    schema:
+      $ref: '#/definitions/detailPostureProviderEnvelope'
+  listPostureProviderIdentityMappings:
+    description: A list of a posture provider's identity mappings
+    schema:
+      $ref: '#/definitions/listPostureProviderIdentityMappingsEnvelope'
+
+definitions:
+  listPostureProvidersEnvelope:
+    type: object
+    required:
+      - meta
+      - data
+    properties:
+      meta:
+        $ref: '../shared/standard-responses.yml#/definitions/meta'
+      data:
+        $ref: '#/definitions/postureProviderList'
+  detailPostureProviderEnvelope:
+    type: object
+    required:
+      - meta
+      - data
+    properties:
+      meta:
+        $ref: '../shared/standard-responses.yml#/definitions/meta'
+      data:
+        $ref: '#/definitions/postureProviderDetail'
+  listPostureProviderIdentityMappingsEnvelope:
+    type: object
+    required:
+      - meta
+      - data
+    properties:
+      meta:
+        $ref: '../shared/standard-responses.yml#/definitions/meta'
+      data:
+        $ref: '#/definitions/postureProviderIdentityMappingList'
+
+  postureProviderEnforcement:
+    type: string
+    description: |
+      observe evaluates checks against the provider's data and reports the results, but always passes. enforce
+      applies the results.
+    enum:
+      - observe
+      - enforce
+
+  postureProviderType:
+    type: string
+    description: The adapter id
+    enum:
+      - crowdstrike
+
+  postureProviderPollMode:
+    type: string
+    description: How the provider's records are fetched. perIdentity fetches the records of the identities the provider covers
+    enum:
+      - perIdentity
+
+  postureProviderSource:
+    type: string
+    description: How covered identities are keyed to provider records. manual-mapping keys them by the provider's identity mappings
+    enum:
+      - manual-mapping
+
+  postureProviderGenerationEnd:
+    type: object
+    description: When a generation of the provider's polling assignment ended
+    required:
+      - generation
+      - endedAt
+    properties:
+      generation:
+        type: integer
+        format: int64
+      endedAt:
+        type: string
+        format: date-time
+
+  postureProviderList:
+    description: An array of posture provider resources
+    type: array
+    items:
+      $ref: '#/definitions/postureProviderDetail'
+
+  postureProviderDetail:
+    description: A posture provider resource
+    type: object
+    allOf:
+      - $ref: '../shared/base-entity.yml#/definitions/baseEntity'
+      - type: object
+        required:
+          - name
+          - type
+          - enabled
+          - enforcement
+          - endpoint
+          - credentialRef
+          - pollIntervalSeconds
+          - pollMode
+          - source
+          - keepPaths
+          - config
+          - assignee
+          - generation
+          - generationFloor
+          - generationEnds
+        properties:
+          name:
+            type: string
+          type:
+            $ref: '#/definitions/postureProviderType'
+          enabled:
+            type: boolean
+          enforcement:
+            $ref: '#/definitions/postureProviderEnforcement'
+          endpoint:
+            type: string
+            description: "The provider's base URL: an absolute https URL with a host"
+          credentialRef:
+            type: string
+            description: "The name of a credentials entry in controller configuration. Must be non-blank and contain no ':'. It is not checked against configuration when saved"
+          pollIntervalSeconds:
+            type: integer
+            format: int64
+            description: Seconds between polls, from 60 to 86400
+          pollMode:
+            $ref: '#/definitions/postureProviderPollMode'
+          source:
+            $ref: '#/definitions/postureProviderSource'
+          keepPaths:
+            type: array
+            description: 'At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must name a field: the root pointer "" and empty segments, as in "/", are refused'
+            items:
+              type: string
+          config:
+            type: object
+            description: Adapter-specific settings
+            additionalProperties: true
+          assignee:
+            type: string
+            description: System-managed. The id of the controller assigned to poll this provider, or empty
+          generation:
+            type: integer
+            format: int64
+            description: 'System-managed. Increments each time the provider''s polling assignment changes or restarts: when the assignee changes, when the assigned controller starts polling, and when the provider is disabled or re-enabled'
+          assignedAt:
+            type: string
+            format: date-time
+            x-nullable: true
+            description: 'System-managed. When the current generation started: the assignment, or the assigned controller''s latest poller start. Unset while there is no assignee'
+          generationFloor:
+            type: integer
+            format: int64
+            description: System-managed. The generation of the provider's last disable
+          generationEnds:
+            type: array
+            description: System-managed. Ended generations, and when each ended. Each increment drops entries that ended more than 24 hours before it
+            items:
+              $ref: '#/definitions/postureProviderGenerationEnd'
+
+  postureProviderCreate:
+    type: object
+    required:
+      - name
+      - type
+      - enabled
+      - enforcement
+      - endpoint
+      - credentialRef
+      - pollIntervalSeconds
+      - pollMode
+      - source
+    properties:
+      name:
+        type: string
+      type:
+        $ref: '#/definitions/postureProviderType'
+      enabled:
+        type: boolean
+      enforcement:
+        $ref: '#/definitions/postureProviderEnforcement'
+      endpoint:
+        type: string
+        description: "The provider's base URL: an absolute https URL with a host"
+      credentialRef:
+        type: string
+        description: "The name of a credentials entry in controller configuration. Must be non-blank and contain no ':'. It is not checked against configuration when saved"
+      pollIntervalSeconds:
+        type: integer
+        format: int64
+        description: Seconds between polls, from 60 to 86400
+        minimum: 60
+        maximum: 86400
+      pollMode:
+        $ref: '#/definitions/postureProviderPollMode'
+      source:
+        $ref: '#/definitions/postureProviderSource'
+      keepPaths:
+        type: array
+        description: 'At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must name a field: the root pointer "" and empty segments, as in "/", are refused'
+        maxItems: 32
+        items:
+          type: string
+      config:
+        type: object
+        additionalProperties: true
+      tags:
+        $ref: '../shared/base-entity.yml#/definitions/tags'
+
+  postureProviderUpdate:
+    type: object
+    required:
+      - name
+      - type
+      - enabled
+      - enforcement
+      - endpoint
+      - credentialRef
+      - pollIntervalSeconds
+      - pollMode
+      - source
+    properties:
+      name:
+        type: string
+      type:
+        $ref: '#/definitions/postureProviderType'
+      enabled:
+        type: boolean
+      enforcement:
+        $ref: '#/definitions/postureProviderEnforcement'
+      endpoint:
+        type: string
+        description: "The provider's base URL: an absolute https URL with a host"
+      credentialRef:
+        type: string
+        description: "The name of a credentials entry in controller configuration. Must be non-blank and contain no ':'. It is not checked against configuration when saved"
+      pollIntervalSeconds:
+        type: integer
+        format: int64
+        description: Seconds between polls, from 60 to 86400
+        minimum: 60
+        maximum: 86400
+      pollMode:
+        $ref: '#/definitions/postureProviderPollMode'
+      source:
+        $ref: '#/definitions/postureProviderSource'
+      keepPaths:
+        type: array
+        description: 'At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must name a field: the root pointer "" and empty segments, as in "/", are refused'
+        maxItems: 32
+        items:
+          type: string
+      config:
+        type: object
+        additionalProperties: true
+      tags:
+        $ref: '../shared/base-entity.yml#/definitions/tags'
+
+  postureProviderPatch:
+    type: object
+    properties:
+      name:
+        type: string
+        x-nullable: true
+      type:
+        $ref: '#/definitions/postureProviderType'
+      enabled:
+        type: boolean
+        x-nullable: true
+      enforcement:
+        $ref: '#/definitions/postureProviderEnforcement'
+      endpoint:
+        type: string
+        x-nullable: true
+        description: "The provider's base URL: an absolute https URL with a host"
+      credentialRef:
+        type: string
+        x-nullable: true
+        description: "The name of a credentials entry in controller configuration. Must be non-blank and contain no ':'. It is not checked against configuration when saved"
+      pollIntervalSeconds:
+        type: integer
+        format: int64
+        x-nullable: true
+        description: Seconds between polls, from 60 to 86400
+        minimum: 60
+        maximum: 86400
+      pollMode:
+        $ref: '#/definitions/postureProviderPollMode'
+      source:
+        $ref: '#/definitions/postureProviderSource'
+      keepPaths:
+        type: array
+        description: 'At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must name a field: the root pointer "" and empty segments, as in "/", are refused'
+        maxItems: 32
+        items:
+          type: string
+      config:
+        type: object
+        additionalProperties: true
+      tags:
+        $ref: '../shared/base-entity.yml#/definitions/tags'
+
+  postureProviderIdentityMapping:
+    type: object
+    required:
+      - identityId
+      - externalId
+    properties:
+      identityId:
+        type: string
+        description: The id of an existing identity. An identity appears at most once in a request
+      externalId:
+        type: string
+        description: "The identity's device key at the provider, such as a CrowdStrike agent id. At most 256 bytes, with no leading or trailing whitespace and no control characters. An external id maps to at most one identity of the provider"
+
+  postureProviderIdentityMappingList:
+    type: array
+    items:
+      $ref: '#/definitions/postureProviderIdentityMapping'
+
+  postureProviderIdentityMappingRemove:
+    type: object
+    required:
+      - identityIds
+    properties:
+      identityIds:
+        type: array
+        items:
+          type: string
