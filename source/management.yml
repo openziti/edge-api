@@ -1,7 +1,7 @@
 ---
 swagger: '2.0'
 info:
-  version: 0.36.0
+  version: 0.37.0
   title: Ziti Edge Management
   description: OpenZiti Edge Management API
   contact:
@@ -223,6 +223,17 @@ paths:
     $ref: 'management/posture-check-types.yml#/paths/posture-check-types'
   '/posture-check-types/{id}':
     $ref: 'management/posture-check-types.yml#/paths/posture-check-types-id'
+
+  '/posture-providers':
+    $ref: 'management/posture-providers.yml#/paths/posture-providers'
+  '/posture-providers/{id}':
+    $ref: 'management/posture-providers.yml#/paths/posture-providers-id'
+  '/posture-providers/{id}/identity-mappings':
+    $ref: 'management/posture-providers.yml#/paths/posture-providers-id-identity-mappings'
+  '/posture-providers/{id}/identity-mappings/add':
+    $ref: 'management/posture-providers.yml#/paths/posture-providers-id-identity-mappings-add'
+  '/posture-providers/{id}/identity-mappings/remove':
+    $ref: 'management/posture-providers.yml#/paths/posture-providers-id-identity-mappings-remove'
 
   '/service-edge-router-policies':
     $ref: 'management/service-edge-router-policies.yml#/paths/service-edge-router-policies'
