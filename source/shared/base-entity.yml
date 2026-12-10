@@ -138,6 +138,12 @@ definitions:
         - "posture-check.update"
         - "posture-check.delete"
 
+        - "posture-provider"
+        - "posture-provider.read"
+        - "posture-provider.create"
+        - "posture-provider.update"
+        - "posture-provider.delete"
+
         - "router"
         - "router.read"
         - "router.create"
