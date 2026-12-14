@@ -676,3 +676,112 @@ definitions:
       - $ref: '#/definitions/postureCheckPatch'
       - $ref: '#/definitions/postureCheckMfaPropertiesPatch'
     x-class: "MFA"
+
+  ###################################################################
+  # Posture Check External
+  ###################################################################
+  postureCheckExternalOutcome:
+    type: string
+    description: |
+      Whether the check passes or fails in a state its rule doesn't decide. onUnmapped: the identity has no
+      mapping in the provider. onNoRecord: the provider has no record for the identity. onStale: the provider's
+      data is older than maxAgeSeconds. onNoValue: a path selects nothing, null, or the empty string.
+      onTypeMismatch: a path selects a value that can't be compared as its op requires.
+    enum:
+      - fail
+      - pass
+
+  postureCheckExternalRule:
+    type: object
+    description: |
+      The rule, as a tree. A leaf is {"path", "op", "value"}; a node is {"allOf": [nodes]}, {"anyOf": [nodes]},
+      or {"not": node}. A path is a JSON Pointer that starts with / and is at most 256 bytes. Ops: eq, ne, lt,
+      lte, gt, gte, versionLt, versionLte, versionGt, versionGte, in, notIn, contains, exists, notExists,
+      newerThan, olderThan. At most 4 levels deep and 32 leaves, and at most 4 KiB as compact JSON. Unknown
+      keys are refused.
+    additionalProperties: true
+
+  postureCheckExternalProperties:
+    type: object
+    required:
+      - providerId
+      - rule
+      - maxAgeSeconds
+      - onUnmapped
+      - onNoRecord
+      - onStale
+      - onNoValue
+      - onTypeMismatch
+    properties:
+      providerId:
+        type: string
+        description: The id of the posture provider whose data the rule reads
+      rule:
+        $ref: '#/definitions/postureCheckExternalRule'
+      maxAgeSeconds:
+        type: integer
+        format: int64
+        description: How old the provider's data may be, in seconds, before the check takes onStale. From 1 to 86400
+        minimum: 1
+        maximum: 86400
+      onUnmapped:
+        $ref: '#/definitions/postureCheckExternalOutcome'
+      onNoRecord:
+        $ref: '#/definitions/postureCheckExternalOutcome'
+      onStale:
+        $ref: '#/definitions/postureCheckExternalOutcome'
+      onNoValue:
+        $ref: '#/definitions/postureCheckExternalOutcome'
+      onTypeMismatch:
+        $ref: '#/definitions/postureCheckExternalOutcome'
+
+  postureCheckExternalPropertiesPatch:
+    type: object
+    properties:
+      providerId:
+        type: string
+        x-nullable: true
+        description: The id of the posture provider whose data the rule reads
+      rule:
+        $ref: '#/definitions/postureCheckExternalRule'
+      maxAgeSeconds:
+        type: integer
+        format: int64
+        x-nullable: true
+        description: How old the provider's data may be, in seconds, before the check takes onStale. From 1 to 86400
+        minimum: 1
+        maximum: 86400
+      onUnmapped:
+        $ref: '#/definitions/postureCheckExternalOutcome'
+      onNoRecord:
+        $ref: '#/definitions/postureCheckExternalOutcome'
+      onStale:
+        $ref: '#/definitions/postureCheckExternalOutcome'
+      onNoValue:
+        $ref: '#/definitions/postureCheckExternalOutcome'
+      onTypeMismatch:
+        $ref: '#/definitions/postureCheckExternalOutcome'
+
+  postureCheckExternalDetail:
+    allOf:
+      - $ref: '#/definitions/postureCheckDetail'
+      - $ref: '#/definitions/postureCheckExternalProperties'
+    x-class: "EXTERNAL"
+
+  postureCheckExternalCreate:
+    allOf:
+      - $ref: '#/definitions/postureCheckCreate'
+      - $ref: '#/definitions/postureCheckExternalProperties'
+    x-class: "EXTERNAL"
+
+  postureCheckExternalUpdate:
+    allOf:
+      - $ref: '#/definitions/postureCheckUpdate'
+      - $ref: '#/definitions/postureCheckExternalProperties'
+    x-class: "EXTERNAL"
+
+  postureCheckExternalPatch:
+    allOf:
+      - $ref: '#/definitions/postureCheckPatch'
+      - $ref: '#/definitions/postureCheckExternalPropertiesPatch'
+    x-class: "EXTERNAL"

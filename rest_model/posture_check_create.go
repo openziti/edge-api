@@ -173,6 +173,12 @@ func unmarshalPostureCheckCreate(data []byte, consumer runtime.Consumer) (Postur
 			return nil, err
 		}
 		return &result, nil
+	case "EXTERNAL":
+		var result PostureCheckExternalCreate
+		if err := consumer.Consume(buf2, &result); err != nil {
+			return nil, err
+		}
+		return &result, nil
 	case "MAC":
 		var result PostureCheckMacAddressCreate
 		if err := consumer.Consume(buf2, &result); err != nil {

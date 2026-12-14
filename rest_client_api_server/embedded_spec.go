@@ -64,7 +64,7 @@ func init() {
       "name": "Apache 2.0",
       "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
     },
-    "version": "0.36.0"
+    "version": "0.37.0"
   },
   "host": "demo.ziti.dev",
   "basePath": "/edge/client/v1",
@@ -9829,6 +9829,14 @@ func init() {
         },
         "pagination": {
           "$ref": "#/definitions/pagination"
+        },
+        "warnings": {
+          "description": "Conditions the request succeeded despite, which the caller should know about",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "x-omitempty": true
         }
       }
     },
@@ -10053,6 +10061,11 @@ func init() {
           "posture-check.create",
           "posture-check.update",
           "posture-check.delete",
+          "posture-provider",
+          "posture-provider.read",
+          "posture-provider.create",
+          "posture-provider.update",
+          "posture-provider.delete",
           "router",
           "router.read",
           "router.create",
@@ -10091,7 +10104,8 @@ func init() {
         "DOMAIN",
         "MAC",
         "MFA",
-        "PROCESS_MULTI"
+        "PROCESS_MULTI",
+        "EXTERNAL"
       ]
     },
     "postureQueries": {
@@ -10940,7 +10954,7 @@ func init() {
       "name": "Apache 2.0",
       "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
     },
-    "version": "0.36.0"
+    "version": "0.37.0"
   },
   "host": "demo.ziti.dev",
   "basePath": "/edge/client/v1",
@@ -20790,6 +20804,14 @@ func init() {
         },
         "pagination": {
           "$ref": "#/definitions/pagination"
+        },
+        "warnings": {
+          "description": "Conditions the request succeeded despite, which the caller should know about",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "x-omitempty": true
         }
       }
     },
@@ -21014,6 +21036,11 @@ func init() {
           "posture-check.create",
           "posture-check.update",
           "posture-check.delete",
+          "posture-provider",
+          "posture-provider.read",
+          "posture-provider.create",
+          "posture-provider.update",
+          "posture-provider.delete",
           "router",
           "router.read",
           "router.create",
@@ -21052,7 +21079,8 @@ func init() {
         "DOMAIN",
         "MAC",
         "MFA",
-        "PROCESS_MULTI"
+        "PROCESS_MULTI",
+        "EXTERNAL"
       ]
     },
     "postureQueries": {

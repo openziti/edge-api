@@ -61,6 +61,7 @@ import (
 	"github.com/openziti/edge-api/rest_management_api_server/operations/identity"
 	"github.com/openziti/edge-api/rest_management_api_server/operations/informational"
 	"github.com/openziti/edge-api/rest_management_api_server/operations/posture_checks"
+	"github.com/openziti/edge-api/rest_management_api_server/operations/posture_provider"
 	"github.com/openziti/edge-api/rest_management_api_server/operations/revocation"
 	"github.com/openziti/edge-api/rest_management_api_server/operations/role_attributes"
 	"github.com/openziti/edge-api/rest_management_api_server/operations/router"
@@ -120,6 +121,13 @@ func NewZitiEdgeManagementAPI(spec *loads.Document) *ZitiEdgeManagementAPI {
 			_ = principal
 
 			return middleware.NotImplemented("operation current_api_session.DeleteCurrentAPISession has not yet been implemented")
+		}),
+
+		PostureProviderAddPostureProviderIdentityMappingsHandler: posture_provider.AddPostureProviderIdentityMappingsHandlerFunc(func(params posture_provider.AddPostureProviderIdentityMappingsParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation posture_provider.AddPostureProviderIdentityMappings has not yet been implemented")
 		}),
 
 		IdentityAssociateIdentitysServiceConfigsHandler: identity.AssociateIdentitysServiceConfigsHandlerFunc(func(params identity.AssociateIdentitysServiceConfigsParams, principal any) middleware.Responder {
@@ -245,6 +253,13 @@ func NewZitiEdgeManagementAPI(spec *loads.Document) *ZitiEdgeManagementAPI {
 			_ = principal
 
 			return middleware.NotImplemented("operation posture_checks.CreatePostureCheck has not yet been implemented")
+		}),
+
+		PostureProviderCreatePostureProviderHandler: posture_provider.CreatePostureProviderHandlerFunc(func(params posture_provider.CreatePostureProviderParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation posture_provider.CreatePostureProvider has not yet been implemented")
 		}),
 
 		RevocationCreateRevocationHandler: revocation.CreateRevocationHandlerFunc(func(params revocation.CreateRevocationParams, principal any) middleware.Responder {
@@ -406,6 +421,13 @@ func NewZitiEdgeManagementAPI(spec *loads.Document) *ZitiEdgeManagementAPI {
 			_ = principal
 
 			return middleware.NotImplemented("operation posture_checks.DeletePostureCheck has not yet been implemented")
+		}),
+
+		PostureProviderDeletePostureProviderHandler: posture_provider.DeletePostureProviderHandlerFunc(func(params posture_provider.DeletePostureProviderParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation posture_provider.DeletePostureProvider has not yet been implemented")
 		}),
 
 		RouterDeleteRouterHandler: router.DeleteRouterHandlerFunc(func(params router.DeleteRouterParams, principal any) middleware.Responder {
@@ -595,6 +617,13 @@ func NewZitiEdgeManagementAPI(spec *loads.Document) *ZitiEdgeManagementAPI {
 			_ = principal
 
 			return middleware.NotImplemented("operation posture_checks.DetailPostureCheckType has not yet been implemented")
+		}),
+
+		PostureProviderDetailPostureProviderHandler: posture_provider.DetailPostureProviderHandlerFunc(func(params posture_provider.DetailPostureProviderParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation posture_provider.DetailPostureProvider has not yet been implemented")
 		}),
 
 		RevocationDetailRevocationHandler: revocation.DetailRevocationHandlerFunc(func(params revocation.DetailRevocationParams, principal any) middleware.Responder {
@@ -1048,6 +1077,20 @@ func NewZitiEdgeManagementAPI(spec *loads.Document) *ZitiEdgeManagementAPI {
 			return middleware.NotImplemented("operation posture_checks.ListPostureChecks has not yet been implemented")
 		}),
 
+		PostureProviderListPostureProviderIdentityMappingsHandler: posture_provider.ListPostureProviderIdentityMappingsHandlerFunc(func(params posture_provider.ListPostureProviderIdentityMappingsParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation posture_provider.ListPostureProviderIdentityMappings has not yet been implemented")
+		}),
+
+		PostureProviderListPostureProvidersHandler: posture_provider.ListPostureProvidersHandlerFunc(func(params posture_provider.ListPostureProvidersParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation posture_provider.ListPostureProviders has not yet been implemented")
+		}),
+
 		RevocationListRevocationsHandler: revocation.ListRevocationsHandlerFunc(func(params revocation.ListRevocationsParams, principal any) middleware.Responder {
 			_ = params
 			_ = principal
@@ -1310,6 +1353,13 @@ func NewZitiEdgeManagementAPI(spec *loads.Document) *ZitiEdgeManagementAPI {
 			return middleware.NotImplemented("operation posture_checks.PatchPostureCheck has not yet been implemented")
 		}),
 
+		PostureProviderPatchPostureProviderHandler: posture_provider.PatchPostureProviderHandlerFunc(func(params posture_provider.PatchPostureProviderParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation posture_provider.PatchPostureProvider has not yet been implemented")
+		}),
+
 		RouterPatchRouterHandler: router.PatchRouterHandlerFunc(func(params router.PatchRouterParams, principal any) middleware.Responder {
 			_ = params
 			_ = principal
@@ -1380,11 +1430,25 @@ func NewZitiEdgeManagementAPI(spec *loads.Document) *ZitiEdgeManagementAPI {
 			return middleware.NotImplemented("operation identity.RemoveIdentityMfa has not yet been implemented")
 		}),
 
+		PostureProviderRemovePostureProviderIdentityMappingsHandler: posture_provider.RemovePostureProviderIdentityMappingsHandlerFunc(func(params posture_provider.RemovePostureProviderIdentityMappingsParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation posture_provider.RemovePostureProviderIdentityMappings has not yet been implemented")
+		}),
+
 		AuthenticatorRequestExtendAuthenticatorHandler: authenticator.RequestExtendAuthenticatorHandlerFunc(func(params authenticator.RequestExtendAuthenticatorParams, principal any) middleware.Responder {
 			_ = params
 			_ = principal
 
 			return middleware.NotImplemented("operation authenticator.RequestExtendAuthenticator has not yet been implemented")
+		}),
+
+		PostureProviderSetPostureProviderIdentityMappingsHandler: posture_provider.SetPostureProviderIdentityMappingsHandlerFunc(func(params posture_provider.SetPostureProviderIdentityMappingsParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation posture_provider.SetPostureProviderIdentityMappings has not yet been implemented")
 		}),
 
 		AuthPolicyUpdateAuthPolicyHandler: auth_policy.UpdateAuthPolicyHandlerFunc(func(params auth_policy.UpdateAuthPolicyParams, principal any) middleware.Responder {
@@ -1476,6 +1540,13 @@ func NewZitiEdgeManagementAPI(spec *loads.Document) *ZitiEdgeManagementAPI {
 			_ = principal
 
 			return middleware.NotImplemented("operation posture_checks.UpdatePostureCheck has not yet been implemented")
+		}),
+
+		PostureProviderUpdatePostureProviderHandler: posture_provider.UpdatePostureProviderHandlerFunc(func(params posture_provider.UpdatePostureProviderParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation posture_provider.UpdatePostureProvider has not yet been implemented")
 		}),
 
 		RouterUpdateRouterHandler: router.UpdateRouterHandlerFunc(func(params router.UpdateRouterParams, principal any) middleware.Responder {
@@ -1612,6 +1683,8 @@ type ZitiEdgeManagementAPI struct {
 
 	// CurrentAPISessionDeleteCurrentAPISessionHandler sets the operation handler for the delete current API session operation
 	CurrentAPISessionDeleteCurrentAPISessionHandler current_api_session.DeleteCurrentAPISessionHandler
+	// PostureProviderAddPostureProviderIdentityMappingsHandler sets the operation handler for the add posture provider identity mappings operation
+	PostureProviderAddPostureProviderIdentityMappingsHandler posture_provider.AddPostureProviderIdentityMappingsHandler
 	// IdentityAssociateIdentitysServiceConfigsHandler sets the operation handler for the associate identitys service configs operation
 	IdentityAssociateIdentitysServiceConfigsHandler identity.AssociateIdentitysServiceConfigsHandler
 	// AuthenticationAuthenticateHandler sets the operation handler for the authenticate operation
@@ -1648,6 +1721,8 @@ type ZitiEdgeManagementAPI struct {
 	CurrentIdentityCreateMfaRecoveryCodesHandler current_identity.CreateMfaRecoveryCodesHandler
 	// PostureChecksCreatePostureCheckHandler sets the operation handler for the create posture check operation
 	PostureChecksCreatePostureCheckHandler posture_checks.CreatePostureCheckHandler
+	// PostureProviderCreatePostureProviderHandler sets the operation handler for the create posture provider operation
+	PostureProviderCreatePostureProviderHandler posture_provider.CreatePostureProviderHandler
 	// RevocationCreateRevocationHandler sets the operation handler for the create revocation operation
 	RevocationCreateRevocationHandler revocation.CreateRevocationHandler
 	// RouterCreateRouterHandler sets the operation handler for the create router operation
@@ -1694,6 +1769,8 @@ type ZitiEdgeManagementAPI struct {
 	CurrentIdentityDeleteMfaHandler current_identity.DeleteMfaHandler
 	// PostureChecksDeletePostureCheckHandler sets the operation handler for the delete posture check operation
 	PostureChecksDeletePostureCheckHandler posture_checks.DeletePostureCheckHandler
+	// PostureProviderDeletePostureProviderHandler sets the operation handler for the delete posture provider operation
+	PostureProviderDeletePostureProviderHandler posture_provider.DeletePostureProviderHandler
 	// RouterDeleteRouterHandler sets the operation handler for the delete router operation
 	RouterDeleteRouterHandler router.DeleteRouterHandler
 	// ServiceDeleteServiceHandler sets the operation handler for the delete service operation
@@ -1748,6 +1825,8 @@ type ZitiEdgeManagementAPI struct {
 	PostureChecksDetailPostureCheckHandler posture_checks.DetailPostureCheckHandler
 	// PostureChecksDetailPostureCheckTypeHandler sets the operation handler for the detail posture check type operation
 	PostureChecksDetailPostureCheckTypeHandler posture_checks.DetailPostureCheckTypeHandler
+	// PostureProviderDetailPostureProviderHandler sets the operation handler for the detail posture provider operation
+	PostureProviderDetailPostureProviderHandler posture_provider.DetailPostureProviderHandler
 	// RevocationDetailRevocationHandler sets the operation handler for the detail revocation operation
 	RevocationDetailRevocationHandler revocation.DetailRevocationHandler
 	// RouterDetailRouterHandler sets the operation handler for the detail router operation
@@ -1878,6 +1957,10 @@ type ZitiEdgeManagementAPI struct {
 	PostureChecksListPostureCheckTypesHandler posture_checks.ListPostureCheckTypesHandler
 	// PostureChecksListPostureChecksHandler sets the operation handler for the list posture checks operation
 	PostureChecksListPostureChecksHandler posture_checks.ListPostureChecksHandler
+	// PostureProviderListPostureProviderIdentityMappingsHandler sets the operation handler for the list posture provider identity mappings operation
+	PostureProviderListPostureProviderIdentityMappingsHandler posture_provider.ListPostureProviderIdentityMappingsHandler
+	// PostureProviderListPostureProvidersHandler sets the operation handler for the list posture providers operation
+	PostureProviderListPostureProvidersHandler posture_provider.ListPostureProvidersHandler
 	// RevocationListRevocationsHandler sets the operation handler for the list revocations operation
 	RevocationListRevocationsHandler revocation.ListRevocationsHandler
 	// InformationalListRootHandler sets the operation handler for the list root operation
@@ -1954,6 +2037,8 @@ type ZitiEdgeManagementAPI struct {
 	IdentityPatchIdentityHandler identity.PatchIdentityHandler
 	// PostureChecksPatchPostureCheckHandler sets the operation handler for the patch posture check operation
 	PostureChecksPatchPostureCheckHandler posture_checks.PatchPostureCheckHandler
+	// PostureProviderPatchPostureProviderHandler sets the operation handler for the patch posture provider operation
+	PostureProviderPatchPostureProviderHandler posture_provider.PatchPostureProviderHandler
 	// RouterPatchRouterHandler sets the operation handler for the patch router operation
 	RouterPatchRouterHandler router.PatchRouterHandler
 	// ServicePatchServiceHandler sets the operation handler for the patch service operation
@@ -1974,8 +2059,12 @@ type ZitiEdgeManagementAPI struct {
 	EnrollmentRefreshEnrollmentHandler enrollment.RefreshEnrollmentHandler
 	// IdentityRemoveIdentityMfaHandler sets the operation handler for the remove identity mfa operation
 	IdentityRemoveIdentityMfaHandler identity.RemoveIdentityMfaHandler
+	// PostureProviderRemovePostureProviderIdentityMappingsHandler sets the operation handler for the remove posture provider identity mappings operation
+	PostureProviderRemovePostureProviderIdentityMappingsHandler posture_provider.RemovePostureProviderIdentityMappingsHandler
 	// AuthenticatorRequestExtendAuthenticatorHandler sets the operation handler for the request extend authenticator operation
 	AuthenticatorRequestExtendAuthenticatorHandler authenticator.RequestExtendAuthenticatorHandler
+	// PostureProviderSetPostureProviderIdentityMappingsHandler sets the operation handler for the set posture provider identity mappings operation
+	PostureProviderSetPostureProviderIdentityMappingsHandler posture_provider.SetPostureProviderIdentityMappingsHandler
 	// AuthPolicyUpdateAuthPolicyHandler sets the operation handler for the update auth policy operation
 	AuthPolicyUpdateAuthPolicyHandler auth_policy.UpdateAuthPolicyHandler
 	// AuthenticatorUpdateAuthenticatorHandler sets the operation handler for the update authenticator operation
@@ -2002,6 +2091,8 @@ type ZitiEdgeManagementAPI struct {
 	IdentityUpdateIdentityTracingHandler identity.UpdateIdentityTracingHandler
 	// PostureChecksUpdatePostureCheckHandler sets the operation handler for the update posture check operation
 	PostureChecksUpdatePostureCheckHandler posture_checks.UpdatePostureCheckHandler
+	// PostureProviderUpdatePostureProviderHandler sets the operation handler for the update posture provider operation
+	PostureProviderUpdatePostureProviderHandler posture_provider.UpdatePostureProviderHandler
 	// RouterUpdateRouterHandler sets the operation handler for the update router operation
 	RouterUpdateRouterHandler router.UpdateRouterHandler
 	// ServiceUpdateServiceHandler sets the operation handler for the update service operation
@@ -2120,6 +2211,9 @@ func (o *ZitiEdgeManagementAPI) Validate() error {
 	if o.CurrentAPISessionDeleteCurrentAPISessionHandler == nil {
 		unregistered = append(unregistered, "current_api_session.DeleteCurrentAPISessionHandler")
 	}
+	if o.PostureProviderAddPostureProviderIdentityMappingsHandler == nil {
+		unregistered = append(unregistered, "posture_provider.AddPostureProviderIdentityMappingsHandler")
+	}
 	if o.IdentityAssociateIdentitysServiceConfigsHandler == nil {
 		unregistered = append(unregistered, "identity.AssociateIdentitysServiceConfigsHandler")
 	}
@@ -2173,6 +2267,9 @@ func (o *ZitiEdgeManagementAPI) Validate() error {
 	}
 	if o.PostureChecksCreatePostureCheckHandler == nil {
 		unregistered = append(unregistered, "posture_checks.CreatePostureCheckHandler")
+	}
+	if o.PostureProviderCreatePostureProviderHandler == nil {
+		unregistered = append(unregistered, "posture_provider.CreatePostureProviderHandler")
 	}
 	if o.RevocationCreateRevocationHandler == nil {
 		unregistered = append(unregistered, "revocation.CreateRevocationHandler")
@@ -2242,6 +2339,9 @@ func (o *ZitiEdgeManagementAPI) Validate() error {
 	}
 	if o.PostureChecksDeletePostureCheckHandler == nil {
 		unregistered = append(unregistered, "posture_checks.DeletePostureCheckHandler")
+	}
+	if o.PostureProviderDeletePostureProviderHandler == nil {
+		unregistered = append(unregistered, "posture_provider.DeletePostureProviderHandler")
 	}
 	if o.RouterDeleteRouterHandler == nil {
 		unregistered = append(unregistered, "router.DeleteRouterHandler")
@@ -2323,6 +2423,9 @@ func (o *ZitiEdgeManagementAPI) Validate() error {
 	}
 	if o.PostureChecksDetailPostureCheckTypeHandler == nil {
 		unregistered = append(unregistered, "posture_checks.DetailPostureCheckTypeHandler")
+	}
+	if o.PostureProviderDetailPostureProviderHandler == nil {
+		unregistered = append(unregistered, "posture_provider.DetailPostureProviderHandler")
 	}
 	if o.RevocationDetailRevocationHandler == nil {
 		unregistered = append(unregistered, "revocation.DetailRevocationHandler")
@@ -2519,6 +2622,12 @@ func (o *ZitiEdgeManagementAPI) Validate() error {
 	if o.PostureChecksListPostureChecksHandler == nil {
 		unregistered = append(unregistered, "posture_checks.ListPostureChecksHandler")
 	}
+	if o.PostureProviderListPostureProviderIdentityMappingsHandler == nil {
+		unregistered = append(unregistered, "posture_provider.ListPostureProviderIdentityMappingsHandler")
+	}
+	if o.PostureProviderListPostureProvidersHandler == nil {
+		unregistered = append(unregistered, "posture_provider.ListPostureProvidersHandler")
+	}
 	if o.RevocationListRevocationsHandler == nil {
 		unregistered = append(unregistered, "revocation.ListRevocationsHandler")
 	}
@@ -2633,6 +2742,9 @@ func (o *ZitiEdgeManagementAPI) Validate() error {
 	if o.PostureChecksPatchPostureCheckHandler == nil {
 		unregistered = append(unregistered, "posture_checks.PatchPostureCheckHandler")
 	}
+	if o.PostureProviderPatchPostureProviderHandler == nil {
+		unregistered = append(unregistered, "posture_provider.PatchPostureProviderHandler")
+	}
 	if o.RouterPatchRouterHandler == nil {
 		unregistered = append(unregistered, "router.PatchRouterHandler")
 	}
@@ -2663,8 +2775,14 @@ func (o *ZitiEdgeManagementAPI) Validate() error {
 	if o.IdentityRemoveIdentityMfaHandler == nil {
 		unregistered = append(unregistered, "identity.RemoveIdentityMfaHandler")
 	}
+	if o.PostureProviderRemovePostureProviderIdentityMappingsHandler == nil {
+		unregistered = append(unregistered, "posture_provider.RemovePostureProviderIdentityMappingsHandler")
+	}
 	if o.AuthenticatorRequestExtendAuthenticatorHandler == nil {
 		unregistered = append(unregistered, "authenticator.RequestExtendAuthenticatorHandler")
+	}
+	if o.PostureProviderSetPostureProviderIdentityMappingsHandler == nil {
+		unregistered = append(unregistered, "posture_provider.SetPostureProviderIdentityMappingsHandler")
 	}
 	if o.AuthPolicyUpdateAuthPolicyHandler == nil {
 		unregistered = append(unregistered, "auth_policy.UpdateAuthPolicyHandler")
@@ -2704,6 +2822,9 @@ func (o *ZitiEdgeManagementAPI) Validate() error {
 	}
 	if o.PostureChecksUpdatePostureCheckHandler == nil {
 		unregistered = append(unregistered, "posture_checks.UpdatePostureCheckHandler")
+	}
+	if o.PostureProviderUpdatePostureProviderHandler == nil {
+		unregistered = append(unregistered, "posture_provider.UpdatePostureProviderHandler")
 	}
 	if o.RouterUpdateRouterHandler == nil {
 		unregistered = append(unregistered, "router.UpdateRouterHandler")
@@ -2851,6 +2972,10 @@ func (o *ZitiEdgeManagementAPI) initHandlerCache() {
 	if o.handlers["POST"] == nil {
 		o.handlers["POST"] = make(map[string]http.Handler)
 	}
+	o.handlers["POST"]["/posture-providers/{id}/identity-mappings/add"] = posture_provider.NewAddPostureProviderIdentityMappings(o.context, o.PostureProviderAddPostureProviderIdentityMappingsHandler)
+	if o.handlers["POST"] == nil {
+		o.handlers["POST"] = make(map[string]http.Handler)
+	}
 	o.handlers["POST"]["/identities/{id}/service-configs"] = identity.NewAssociateIdentitysServiceConfigs(o.context, o.IdentityAssociateIdentitysServiceConfigsHandler)
 	if o.handlers["POST"] == nil {
 		o.handlers["POST"] = make(map[string]http.Handler)
@@ -2920,6 +3045,10 @@ func (o *ZitiEdgeManagementAPI) initHandlerCache() {
 		o.handlers["POST"] = make(map[string]http.Handler)
 	}
 	o.handlers["POST"]["/posture-checks"] = posture_checks.NewCreatePostureCheck(o.context, o.PostureChecksCreatePostureCheckHandler)
+	if o.handlers["POST"] == nil {
+		o.handlers["POST"] = make(map[string]http.Handler)
+	}
+	o.handlers["POST"]["/posture-providers"] = posture_provider.NewCreatePostureProvider(o.context, o.PostureProviderCreatePostureProviderHandler)
 	if o.handlers["POST"] == nil {
 		o.handlers["POST"] = make(map[string]http.Handler)
 	}
@@ -3012,6 +3141,10 @@ func (o *ZitiEdgeManagementAPI) initHandlerCache() {
 		o.handlers["DELETE"] = make(map[string]http.Handler)
 	}
 	o.handlers["DELETE"]["/posture-checks/{id}"] = posture_checks.NewDeletePostureCheck(o.context, o.PostureChecksDeletePostureCheckHandler)
+	if o.handlers["DELETE"] == nil {
+		o.handlers["DELETE"] = make(map[string]http.Handler)
+	}
+	o.handlers["DELETE"]["/posture-providers/{id}"] = posture_provider.NewDeletePostureProvider(o.context, o.PostureProviderDeletePostureProviderHandler)
 	if o.handlers["DELETE"] == nil {
 		o.handlers["DELETE"] = make(map[string]http.Handler)
 	}
@@ -3120,6 +3253,10 @@ func (o *ZitiEdgeManagementAPI) initHandlerCache() {
 		o.handlers["GET"] = make(map[string]http.Handler)
 	}
 	o.handlers["GET"]["/posture-check-types/{id}"] = posture_checks.NewDetailPostureCheckType(o.context, o.PostureChecksDetailPostureCheckTypeHandler)
+	if o.handlers["GET"] == nil {
+		o.handlers["GET"] = make(map[string]http.Handler)
+	}
+	o.handlers["GET"]["/posture-providers/{id}"] = posture_provider.NewDetailPostureProvider(o.context, o.PostureProviderDetailPostureProviderHandler)
 	if o.handlers["GET"] == nil {
 		o.handlers["GET"] = make(map[string]http.Handler)
 	}
@@ -3383,6 +3520,14 @@ func (o *ZitiEdgeManagementAPI) initHandlerCache() {
 	if o.handlers["GET"] == nil {
 		o.handlers["GET"] = make(map[string]http.Handler)
 	}
+	o.handlers["GET"]["/posture-providers/{id}/identity-mappings"] = posture_provider.NewListPostureProviderIdentityMappings(o.context, o.PostureProviderListPostureProviderIdentityMappingsHandler)
+	if o.handlers["GET"] == nil {
+		o.handlers["GET"] = make(map[string]http.Handler)
+	}
+	o.handlers["GET"]["/posture-providers"] = posture_provider.NewListPostureProviders(o.context, o.PostureProviderListPostureProvidersHandler)
+	if o.handlers["GET"] == nil {
+		o.handlers["GET"] = make(map[string]http.Handler)
+	}
 	o.handlers["GET"]["/revocations"] = revocation.NewListRevocations(o.context, o.RevocationListRevocationsHandler)
 	if o.handlers["GET"] == nil {
 		o.handlers["GET"] = make(map[string]http.Handler)
@@ -3535,6 +3680,10 @@ func (o *ZitiEdgeManagementAPI) initHandlerCache() {
 	if o.handlers["PATCH"] == nil {
 		o.handlers["PATCH"] = make(map[string]http.Handler)
 	}
+	o.handlers["PATCH"]["/posture-providers/{id}"] = posture_provider.NewPatchPostureProvider(o.context, o.PostureProviderPatchPostureProviderHandler)
+	if o.handlers["PATCH"] == nil {
+		o.handlers["PATCH"] = make(map[string]http.Handler)
+	}
 	o.handlers["PATCH"]["/routers/{id}"] = router.NewPatchRouter(o.context, o.RouterPatchRouterHandler)
 	if o.handlers["PATCH"] == nil {
 		o.handlers["PATCH"] = make(map[string]http.Handler)
@@ -3575,7 +3724,15 @@ func (o *ZitiEdgeManagementAPI) initHandlerCache() {
 	if o.handlers["POST"] == nil {
 		o.handlers["POST"] = make(map[string]http.Handler)
 	}
+	o.handlers["POST"]["/posture-providers/{id}/identity-mappings/remove"] = posture_provider.NewRemovePostureProviderIdentityMappings(o.context, o.PostureProviderRemovePostureProviderIdentityMappingsHandler)
+	if o.handlers["POST"] == nil {
+		o.handlers["POST"] = make(map[string]http.Handler)
+	}
 	o.handlers["POST"]["/authenticators/{id}/request-extend"] = authenticator.NewRequestExtendAuthenticator(o.context, o.AuthenticatorRequestExtendAuthenticatorHandler)
+	if o.handlers["PUT"] == nil {
+		o.handlers["PUT"] = make(map[string]http.Handler)
+	}
+	o.handlers["PUT"]["/posture-providers/{id}/identity-mappings"] = posture_provider.NewSetPostureProviderIdentityMappings(o.context, o.PostureProviderSetPostureProviderIdentityMappingsHandler)
 	if o.handlers["PUT"] == nil {
 		o.handlers["PUT"] = make(map[string]http.Handler)
 	}
@@ -3628,6 +3785,10 @@ func (o *ZitiEdgeManagementAPI) initHandlerCache() {
 		o.handlers["PUT"] = make(map[string]http.Handler)
 	}
 	o.handlers["PUT"]["/posture-checks/{id}"] = posture_checks.NewUpdatePostureCheck(o.context, o.PostureChecksUpdatePostureCheckHandler)
+	if o.handlers["PUT"] == nil {
+		o.handlers["PUT"] = make(map[string]http.Handler)
+	}
+	o.handlers["PUT"]["/posture-providers/{id}"] = posture_provider.NewUpdatePostureProvider(o.context, o.PostureProviderUpdatePostureProviderHandler)
 	if o.handlers["PUT"] == nil {
 		o.handlers["PUT"] = make(map[string]http.Handler)
 	}

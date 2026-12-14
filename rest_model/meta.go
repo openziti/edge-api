@@ -54,6 +54,9 @@ type Meta struct {
 
 	// pagination
 	Pagination *Pagination `json:"pagination,omitempty"`
+
+	// Conditions the request succeeded despite, which the caller should know about
+	Warnings []string `json:"warnings,omitempty"`
 }
 
 // Validate validates this meta
