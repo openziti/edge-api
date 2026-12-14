@@ -27757,6 +27757,12 @@ definitions:
                 x-omitempty: true
             pagination:
                 $ref: '#/definitions/pagination'
+            warnings:
+                description: Conditions the request succeeded despite, which the caller should know about
+                items:
+                    type: string
+                type: array
+                x-omitempty: true
         type: object
     mfaCode:
         properties:
@@ -28075,6 +28081,104 @@ definitions:
                 - domains
               type: object
         x-class: DOMAIN
+    postureCheckExternalCreate:
+        allOf:
+            - $ref: '#/definitions/postureCheckCreate'
+            - $ref: '#/definitions/postureCheckExternalProperties'
+        x-class: EXTERNAL
+    postureCheckExternalDetail:
+        allOf:
+            - $ref: '#/definitions/postureCheckDetail'
+            - $ref: '#/definitions/postureCheckExternalProperties'
+        x-class: EXTERNAL
+    postureCheckExternalOutcome:
+        description: |
+            Whether the check passes or fails in a state its rule doesn't decide. onUnmapped: the identity has no
+            mapping in the provider. onNoRecord: the provider has no record for the identity. onStale: the provider's
+            data is older than maxAgeSeconds. onNoValue: a path selects nothing, null, or the empty string.
+            onTypeMismatch: a path selects a value that can't be compared as its op requires.
+        enum:
+            - fail
+            - pass
+        type: string
+    postureCheckExternalPatch:
+        allOf:
+            - $ref: '#/definitions/postureCheckPatch'
+            - $ref: '#/definitions/postureCheckExternalPropertiesPatch'
+        x-class: EXTERNAL
+    postureCheckExternalProperties:
+        properties:
+            maxAgeSeconds:
+                description: How old the provider's data may be, in seconds, before the check takes onStale. From 1 to 86400
+                format: int64
+                maximum: !!float 86400
+                minimum: !!float 1
+                type: integer
+            onNoRecord:
+                $ref: '#/definitions/postureCheckExternalOutcome'
+            onNoValue:
+                $ref: '#/definitions/postureCheckExternalOutcome'
+            onStale:
+                $ref: '#/definitions/postureCheckExternalOutcome'
+            onTypeMismatch:
+                $ref: '#/definitions/postureCheckExternalOutcome'
+            onUnmapped:
+                $ref: '#/definitions/postureCheckExternalOutcome'
+            providerId:
+                description: The id of the posture provider whose data the rule reads
+                type: string
+            rule:
+                $ref: '#/definitions/postureCheckExternalRule'
+        required:
+            - providerId
+            - rule
+            - maxAgeSeconds
+            - onUnmapped
+            - onNoRecord
+            - onStale
+            - onNoValue
+            - onTypeMismatch
+        type: object
+    postureCheckExternalPropertiesPatch:
+        properties:
+            maxAgeSeconds:
+                description: How old the provider's data may be, in seconds, before the check takes onStale. From 1 to 86400
+                format: int64
+                maximum: !!float 86400
+                minimum: !!float 1
+                type: integer
+                x-nullable: true
+            onNoRecord:
+                $ref: '#/definitions/postureCheckExternalOutcome'
+            onNoValue:
+                $ref: '#/definitions/postureCheckExternalOutcome'
+            onStale:
+                $ref: '#/definitions/postureCheckExternalOutcome'
+            onTypeMismatch:
+                $ref: '#/definitions/postureCheckExternalOutcome'
+            onUnmapped:
+                $ref: '#/definitions/postureCheckExternalOutcome'
+            providerId:
+                description: The id of the posture provider whose data the rule reads
+                type: string
+                x-nullable: true
+            rule:
+                $ref: '#/definitions/postureCheckExternalRule'
+        type: object
+    postureCheckExternalRule:
+        additionalProperties: true
+        description: |
+            The rule, as a tree. A leaf is {"path", "op", "value"}; a node is {"allOf": [nodes]}, {"anyOf": [nodes]},
+            or {"not": node}. A path is a JSON Pointer that starts with / and is at most 256 bytes. Ops: eq, ne, lt,
+            lte, gt, gte, versionLt, versionLte, versionGt, versionGte, in, notIn, contains, exists, notExists,
+            newerThan, olderThan. At most 4 levels deep and 32 leaves, and at most 4 KiB as compact JSON. Unknown
+            keys are refused.
+        type: object
+    postureCheckExternalUpdate:
+        allOf:
+            - $ref: '#/definitions/postureCheckUpdate'
+            - $ref: '#/definitions/postureCheckExternalProperties'
+        x-class: EXTERNAL
     postureCheckFailure:
         discriminator: postureCheckType
         properties:
@@ -28481,6 +28585,7 @@ definitions:
             - MAC
             - MFA
             - PROCESS_MULTI
+            - EXTERNAL
         type: string
     postureCheckTypeDetail:
         allOf:
@@ -28705,7 +28810,7 @@ definitions:
             enforcement:
                 $ref: '#/definitions/postureProviderEnforcement'
             keepPaths:
-                description: 'At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must name a field: the root pointer "" and empty segments, as in "/", are refused'
+                description: 'At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must start with /, name a field, and be at most 256 bytes: the root pointer "" and empty segments, as in "/", are refused'
                 items:
                     type: string
                 maxItems: !!float 32
@@ -28783,7 +28888,7 @@ definitions:
             id:
                 type: string
             keepPaths:
-                description: 'At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must name a field: the root pointer "" and empty segments, as in "/", are refused'
+                description: 'At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must start with /, name a field, and be at most 256 bytes: the root pointer "" and empty segments, as in "/", are refused'
                 items:
                     type: string
                 type: array
@@ -28895,7 +29000,7 @@ definitions:
             enforcement:
                 $ref: '#/definitions/postureProviderEnforcement'
             keepPaths:
-                description: 'At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must name a field: the root pointer "" and empty segments, as in "/", are refused'
+                description: 'At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must start with /, name a field, and be at most 256 bytes: the root pointer "" and empty segments, as in "/", are refused'
                 items:
                     type: string
                 maxItems: !!float 32
@@ -28950,7 +29055,7 @@ definitions:
             enforcement:
                 $ref: '#/definitions/postureProviderEnforcement'
             keepPaths:
-                description: 'At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must name a field: the root pointer "" and empty segments, as in "/", are refused'
+                description: 'At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must start with /, name a field, and be at most 256 bytes: the root pointer "" and empty segments, as in "/", are refused'
                 items:
                     type: string
                 maxItems: !!float 32

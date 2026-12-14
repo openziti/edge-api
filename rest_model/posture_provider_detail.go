@@ -98,7 +98,7 @@ type PostureProviderDetail struct {
 	// Required: true
 	ID *string `json:"id"`
 
-	// At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must name a field: the root pointer "" and empty segments, as in "/", are refused
+	// At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must start with /, name a field, and be at most 256 bytes: the root pointer "" and empty segments, as in "/", are refused
 	// Required: true
 	KeepPaths []string `json:"keepPaths"`
 

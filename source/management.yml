@@ -403,3 +403,12 @@ definitions:
     $ref: 'management/posture-checks.yml#/definitions/postureCheckMfaUpdate'
   postureCheckMfaPatch:
     $ref: 'management/posture-checks.yml#/definitions/postureCheckMfaPatch'
+
+  postureCheckExternalDetail:
+    $ref: 'management/posture-checks.yml#/definitions/postureCheckExternalDetail'
+  postureCheckExternalCreate:
+    $ref: 'management/posture-checks.yml#/definitions/postureCheckExternalCreate'
+  postureCheckExternalUpdate:
+    $ref: 'management/posture-checks.yml#/definitions/postureCheckExternalUpdate'
+  postureCheckExternalPatch:
+    $ref: 'management/posture-checks.yml#/definitions/postureCheckExternalPatch'

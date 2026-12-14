@@ -71,6 +71,9 @@ const (
 
 	// PostureCheckTypePROCESSMULTI captures enum value "PROCESS_MULTI"
 	PostureCheckTypePROCESSMULTI PostureCheckType = "PROCESS_MULTI"
+
+	// PostureCheckTypeEXTERNAL captures enum value "EXTERNAL"
+	PostureCheckTypeEXTERNAL PostureCheckType = "EXTERNAL"
 )
 
 // for schema
@@ -78,7 +81,7 @@ var postureCheckTypeEnum []any
 
 func init() {
 	var res []PostureCheckType
-	if err := json.Unmarshal([]byte(`["OS","PROCESS","DOMAIN","MAC","MFA","PROCESS_MULTI"]`), &res); err != nil {
+	if err := json.Unmarshal([]byte(`["OS","PROCESS","DOMAIN","MAC","MFA","PROCESS_MULTI","EXTERNAL"]`), &res); err != nil {
 		panic(err)
 	}
 	for _, v := range res {

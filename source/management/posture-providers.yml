@@ -472,7 +472,7 @@ definitions:
         $ref: '#/definitions/postureProviderSource'
       keepPaths:
         type: array
-        description: 'At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must name a field: the root pointer "" and empty segments, as in "/", are refused'
+        description: 'At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must start with /, name a field, and be at most 256 bytes: the root pointer "" and empty segments, as in "/", are refused'
         items:
           type: string
       config:
@@ -540,7 +540,7 @@ definitions:
         $ref: '#/definitions/postureProviderSource'
       keepPaths:
         type: array
-        description: 'At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must name a field: the root pointer "" and empty segments, as in "/", are refused'
+        description: 'At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must start with /, name a field, and be at most 256 bytes: the root pointer "" and empty segments, as in "/", are refused'
         maxItems: 32
         items:
           type: string
@@ -589,7 +589,7 @@ definitions:
         $ref: '#/definitions/postureProviderSource'
       keepPaths:
         type: array
-        description: 'At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must name a field: the root pointer "" and empty segments, as in "/", are refused'
+        description: 'At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must start with /, name a field, and be at most 256 bytes: the root pointer "" and empty segments, as in "/", are refused'
         maxItems: 32
         items:
           type: string
@@ -633,7 +633,7 @@ definitions:
         $ref: '#/definitions/postureProviderSource'
       keepPaths:
         type: array
-        description: 'At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must name a field: the root pointer "" and empty segments, as in "/", are refused'
+        description: 'At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must start with /, name a field, and be at most 256 bytes: the root pointer "" and empty segments, as in "/", are refused'
         maxItems: 32
         items:
           type: string

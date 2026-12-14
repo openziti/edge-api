@@ -265,6 +265,12 @@ definitions:
         type: string
       apiVersion:
         type: string
+      warnings:
+        type: array
+        description: Conditions the request succeeded despite, which the caller should know about
+        items:
+          type: string
+        x-omitempty: true
   createEnvelope:
     type: object
     properties:

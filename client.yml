@@ -6694,6 +6694,12 @@ definitions:
                 x-omitempty: true
             pagination:
                 $ref: '#/definitions/pagination'
+            warnings:
+                description: Conditions the request succeeded despite, which the caller should know about
+                items:
+                    type: string
+                type: array
+                x-omitempty: true
         type: object
     mfaCode:
         properties:
@@ -6907,6 +6913,7 @@ definitions:
             - MAC
             - MFA
             - PROCESS_MULTI
+            - EXTERNAL
         type: string
     postureQueries:
         properties:

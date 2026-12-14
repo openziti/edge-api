@@ -9829,6 +9829,14 @@ func init() {
         },
         "pagination": {
           "$ref": "#/definitions/pagination"
+        },
+        "warnings": {
+          "description": "Conditions the request succeeded despite, which the caller should know about",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "x-omitempty": true
         }
       }
     },
@@ -10096,7 +10104,8 @@ func init() {
         "DOMAIN",
         "MAC",
         "MFA",
-        "PROCESS_MULTI"
+        "PROCESS_MULTI",
+        "EXTERNAL"
       ]
     },
     "postureQueries": {
@@ -20795,6 +20804,14 @@ func init() {
         },
         "pagination": {
           "$ref": "#/definitions/pagination"
+        },
+        "warnings": {
+          "description": "Conditions the request succeeded despite, which the caller should know about",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "x-omitempty": true
         }
       }
     },
@@ -21062,7 +21079,8 @@ func init() {
         "DOMAIN",
         "MAC",
         "MFA",
-        "PROCESS_MULTI"
+        "PROCESS_MULTI",
+        "EXTERNAL"
       ]
     },
     "postureQueries": {

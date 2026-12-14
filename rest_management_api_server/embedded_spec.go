@@ -41010,6 +41010,14 @@ func init() {
         },
         "pagination": {
           "$ref": "#/definitions/pagination"
+        },
+        "warnings": {
+          "description": "Conditions the request succeeded despite, which the caller should know about",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "x-omitempty": true
         }
       }
     },
@@ -41448,6 +41456,143 @@ func init() {
         }
       ],
       "x-class": "DOMAIN"
+    },
+    "postureCheckExternalCreate": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/postureCheckCreate"
+        },
+        {
+          "$ref": "#/definitions/postureCheckExternalProperties"
+        }
+      ],
+      "x-class": "EXTERNAL"
+    },
+    "postureCheckExternalDetail": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/postureCheckDetail"
+        },
+        {
+          "$ref": "#/definitions/postureCheckExternalProperties"
+        }
+      ],
+      "x-class": "EXTERNAL"
+    },
+    "postureCheckExternalOutcome": {
+      "description": "Whether the check passes or fails in a state its rule doesn't decide. onUnmapped: the identity has no\nmapping in the provider. onNoRecord: the provider has no record for the identity. onStale: the provider's\ndata is older than maxAgeSeconds. onNoValue: a path selects nothing, null, or the empty string.\nonTypeMismatch: a path selects a value that can't be compared as its op requires.\n",
+      "type": "string",
+      "enum": [
+        "fail",
+        "pass"
+      ]
+    },
+    "postureCheckExternalPatch": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/postureCheckPatch"
+        },
+        {
+          "$ref": "#/definitions/postureCheckExternalPropertiesPatch"
+        }
+      ],
+      "x-class": "EXTERNAL"
+    },
+    "postureCheckExternalProperties": {
+      "type": "object",
+      "required": [
+        "providerId",
+        "rule",
+        "maxAgeSeconds",
+        "onUnmapped",
+        "onNoRecord",
+        "onStale",
+        "onNoValue",
+        "onTypeMismatch"
+      ],
+      "properties": {
+        "maxAgeSeconds": {
+          "description": "How old the provider's data may be, in seconds, before the check takes onStale. From 1 to 86400",
+          "type": "integer",
+          "format": "int64",
+          "maximum": 86400,
+          "minimum": 1
+        },
+        "onNoRecord": {
+          "$ref": "#/definitions/postureCheckExternalOutcome"
+        },
+        "onNoValue": {
+          "$ref": "#/definitions/postureCheckExternalOutcome"
+        },
+        "onStale": {
+          "$ref": "#/definitions/postureCheckExternalOutcome"
+        },
+        "onTypeMismatch": {
+          "$ref": "#/definitions/postureCheckExternalOutcome"
+        },
+        "onUnmapped": {
+          "$ref": "#/definitions/postureCheckExternalOutcome"
+        },
+        "providerId": {
+          "description": "The id of the posture provider whose data the rule reads",
+          "type": "string"
+        },
+        "rule": {
+          "$ref": "#/definitions/postureCheckExternalRule"
+        }
+      }
+    },
+    "postureCheckExternalPropertiesPatch": {
+      "type": "object",
+      "properties": {
+        "maxAgeSeconds": {
+          "description": "How old the provider's data may be, in seconds, before the check takes onStale. From 1 to 86400",
+          "type": "integer",
+          "format": "int64",
+          "maximum": 86400,
+          "minimum": 1,
+          "x-nullable": true
+        },
+        "onNoRecord": {
+          "$ref": "#/definitions/postureCheckExternalOutcome"
+        },
+        "onNoValue": {
+          "$ref": "#/definitions/postureCheckExternalOutcome"
+        },
+        "onStale": {
+          "$ref": "#/definitions/postureCheckExternalOutcome"
+        },
+        "onTypeMismatch": {
+          "$ref": "#/definitions/postureCheckExternalOutcome"
+        },
+        "onUnmapped": {
+          "$ref": "#/definitions/postureCheckExternalOutcome"
+        },
+        "providerId": {
+          "description": "The id of the posture provider whose data the rule reads",
+          "type": "string",
+          "x-nullable": true
+        },
+        "rule": {
+          "$ref": "#/definitions/postureCheckExternalRule"
+        }
+      }
+    },
+    "postureCheckExternalRule": {
+      "description": "The rule, as a tree. A leaf is {\"path\", \"op\", \"value\"}; a node is {\"allOf\": [nodes]}, {\"anyOf\": [nodes]},\nor {\"not\": node}. A path is a JSON Pointer that starts with / and is at most 256 bytes. Ops: eq, ne, lt,\nlte, gt, gte, versionLt, versionLte, versionGt, versionGte, in, notIn, contains, exists, notExists,\nnewerThan, olderThan. At most 4 levels deep and 32 leaves, and at most 4 KiB as compact JSON. Unknown\nkeys are refused.\n",
+      "type": "object",
+      "additionalProperties": true
+    },
+    "postureCheckExternalUpdate": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/postureCheckUpdate"
+        },
+        {
+          "$ref": "#/definitions/postureCheckExternalProperties"
+        }
+      ],
+      "x-class": "EXTERNAL"
     },
     "postureCheckFailure": {
       "type": "object",
@@ -42142,7 +42287,8 @@ func init() {
         "DOMAIN",
         "MAC",
         "MFA",
-        "PROCESS_MULTI"
+        "PROCESS_MULTI",
+        "EXTERNAL"
       ]
     },
     "postureCheckTypeDetail": {
@@ -42495,7 +42641,7 @@ func init() {
           "$ref": "#/definitions/postureProviderEnforcement"
         },
         "keepPaths": {
-          "description": "At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must name a field: the root pointer \"\" and empty segments, as in \"/\", are refused",
+          "description": "At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must start with /, name a field, and be at most 256 bytes: the root pointer \"\" and empty segments, as in \"/\", are refused",
           "type": "array",
           "maxItems": 32,
           "items": {
@@ -42608,7 +42754,7 @@ func init() {
           "type": "string"
         },
         "keepPaths": {
-          "description": "At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must name a field: the root pointer \"\" and empty segments, as in \"/\", are refused",
+          "description": "At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must start with /, name a field, and be at most 256 bytes: the root pointer \"\" and empty segments, as in \"/\", are refused",
           "type": "array",
           "items": {
             "type": "string"
@@ -42735,7 +42881,7 @@ func init() {
           "$ref": "#/definitions/postureProviderEnforcement"
         },
         "keepPaths": {
-          "description": "At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must name a field: the root pointer \"\" and empty segments, as in \"/\", are refused",
+          "description": "At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must start with /, name a field, and be at most 256 bytes: the root pointer \"\" and empty segments, as in \"/\", are refused",
           "type": "array",
           "maxItems": 32,
           "items": {
@@ -42822,7 +42968,7 @@ func init() {
           "$ref": "#/definitions/postureProviderEnforcement"
         },
         "keepPaths": {
-          "description": "At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must name a field: the root pointer \"\" and empty segments, as in \"/\", are refused",
+          "description": "At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must start with /, name a field, and be at most 256 bytes: the root pointer \"\" and empty segments, as in \"/\", are refused",
           "type": "array",
           "maxItems": 32,
           "items": {
@@ -85548,6 +85694,14 @@ func init() {
         },
         "pagination": {
           "$ref": "#/definitions/pagination"
+        },
+        "warnings": {
+          "description": "Conditions the request succeeded despite, which the caller should know about",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "x-omitempty": true
         }
       }
     },
@@ -85986,6 +86140,143 @@ func init() {
         }
       ],
       "x-class": "DOMAIN"
+    },
+    "postureCheckExternalCreate": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/postureCheckCreate"
+        },
+        {
+          "$ref": "#/definitions/postureCheckExternalProperties"
+        }
+      ],
+      "x-class": "EXTERNAL"
+    },
+    "postureCheckExternalDetail": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/postureCheckDetail"
+        },
+        {
+          "$ref": "#/definitions/postureCheckExternalProperties"
+        }
+      ],
+      "x-class": "EXTERNAL"
+    },
+    "postureCheckExternalOutcome": {
+      "description": "Whether the check passes or fails in a state its rule doesn't decide. onUnmapped: the identity has no\nmapping in the provider. onNoRecord: the provider has no record for the identity. onStale: the provider's\ndata is older than maxAgeSeconds. onNoValue: a path selects nothing, null, or the empty string.\nonTypeMismatch: a path selects a value that can't be compared as its op requires.\n",
+      "type": "string",
+      "enum": [
+        "fail",
+        "pass"
+      ]
+    },
+    "postureCheckExternalPatch": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/postureCheckPatch"
+        },
+        {
+          "$ref": "#/definitions/postureCheckExternalPropertiesPatch"
+        }
+      ],
+      "x-class": "EXTERNAL"
+    },
+    "postureCheckExternalProperties": {
+      "type": "object",
+      "required": [
+        "providerId",
+        "rule",
+        "maxAgeSeconds",
+        "onUnmapped",
+        "onNoRecord",
+        "onStale",
+        "onNoValue",
+        "onTypeMismatch"
+      ],
+      "properties": {
+        "maxAgeSeconds": {
+          "description": "How old the provider's data may be, in seconds, before the check takes onStale. From 1 to 86400",
+          "type": "integer",
+          "format": "int64",
+          "maximum": 86400,
+          "minimum": 1
+        },
+        "onNoRecord": {
+          "$ref": "#/definitions/postureCheckExternalOutcome"
+        },
+        "onNoValue": {
+          "$ref": "#/definitions/postureCheckExternalOutcome"
+        },
+        "onStale": {
+          "$ref": "#/definitions/postureCheckExternalOutcome"
+        },
+        "onTypeMismatch": {
+          "$ref": "#/definitions/postureCheckExternalOutcome"
+        },
+        "onUnmapped": {
+          "$ref": "#/definitions/postureCheckExternalOutcome"
+        },
+        "providerId": {
+          "description": "The id of the posture provider whose data the rule reads",
+          "type": "string"
+        },
+        "rule": {
+          "$ref": "#/definitions/postureCheckExternalRule"
+        }
+      }
+    },
+    "postureCheckExternalPropertiesPatch": {
+      "type": "object",
+      "properties": {
+        "maxAgeSeconds": {
+          "description": "How old the provider's data may be, in seconds, before the check takes onStale. From 1 to 86400",
+          "type": "integer",
+          "format": "int64",
+          "maximum": 86400,
+          "minimum": 1,
+          "x-nullable": true
+        },
+        "onNoRecord": {
+          "$ref": "#/definitions/postureCheckExternalOutcome"
+        },
+        "onNoValue": {
+          "$ref": "#/definitions/postureCheckExternalOutcome"
+        },
+        "onStale": {
+          "$ref": "#/definitions/postureCheckExternalOutcome"
+        },
+        "onTypeMismatch": {
+          "$ref": "#/definitions/postureCheckExternalOutcome"
+        },
+        "onUnmapped": {
+          "$ref": "#/definitions/postureCheckExternalOutcome"
+        },
+        "providerId": {
+          "description": "The id of the posture provider whose data the rule reads",
+          "type": "string",
+          "x-nullable": true
+        },
+        "rule": {
+          "$ref": "#/definitions/postureCheckExternalRule"
+        }
+      }
+    },
+    "postureCheckExternalRule": {
+      "description": "The rule, as a tree. A leaf is {\"path\", \"op\", \"value\"}; a node is {\"allOf\": [nodes]}, {\"anyOf\": [nodes]},\nor {\"not\": node}. A path is a JSON Pointer that starts with / and is at most 256 bytes. Ops: eq, ne, lt,\nlte, gt, gte, versionLt, versionLte, versionGt, versionGte, in, notIn, contains, exists, notExists,\nnewerThan, olderThan. At most 4 levels deep and 32 leaves, and at most 4 KiB as compact JSON. Unknown\nkeys are refused.\n",
+      "type": "object",
+      "additionalProperties": true
+    },
+    "postureCheckExternalUpdate": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/postureCheckUpdate"
+        },
+        {
+          "$ref": "#/definitions/postureCheckExternalProperties"
+        }
+      ],
+      "x-class": "EXTERNAL"
     },
     "postureCheckFailure": {
       "type": "object",
@@ -86680,7 +86971,8 @@ func init() {
         "DOMAIN",
         "MAC",
         "MFA",
-        "PROCESS_MULTI"
+        "PROCESS_MULTI",
+        "EXTERNAL"
       ]
     },
     "postureCheckTypeDetail": {
@@ -87033,7 +87325,7 @@ func init() {
           "$ref": "#/definitions/postureProviderEnforcement"
         },
         "keepPaths": {
-          "description": "At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must name a field: the root pointer \"\" and empty segments, as in \"/\", are refused",
+          "description": "At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must start with /, name a field, and be at most 256 bytes: the root pointer \"\" and empty segments, as in \"/\", are refused",
           "type": "array",
           "maxItems": 32,
           "items": {
@@ -87146,7 +87438,7 @@ func init() {
           "type": "string"
         },
         "keepPaths": {
-          "description": "At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must name a field: the root pointer \"\" and empty segments, as in \"/\", are refused",
+          "description": "At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must start with /, name a field, and be at most 256 bytes: the root pointer \"\" and empty segments, as in \"/\", are refused",
           "type": "array",
           "items": {
             "type": "string"
@@ -87273,7 +87565,7 @@ func init() {
           "$ref": "#/definitions/postureProviderEnforcement"
         },
         "keepPaths": {
-          "description": "At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must name a field: the root pointer \"\" and empty segments, as in \"/\", are refused",
+          "description": "At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must start with /, name a field, and be at most 256 bytes: the root pointer \"\" and empty segments, as in \"/\", are refused",
           "type": "array",
           "maxItems": 32,
           "items": {
@@ -87360,7 +87652,7 @@ func init() {
           "$ref": "#/definitions/postureProviderEnforcement"
         },
         "keepPaths": {
-          "description": "At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must name a field: the root pointer \"\" and empty segments, as in \"/\", are refused",
+          "description": "At most 32 JSON Pointers kept in every record regardless of which checks reference them. Each must start with /, name a field, and be at most 256 bytes: the root pointer \"\" and empty segments, as in \"/\", are refused",
           "type": "array",
           "maxItems": 32,
           "items": {
