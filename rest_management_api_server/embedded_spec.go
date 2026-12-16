@@ -64,7 +64,7 @@ func init() {
       "name": "Apache 2.0",
       "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
     },
-    "version": "0.36.0"
+    "version": "0.37.0"
   },
   "host": "demo.ziti.dev",
   "basePath": "/edge/management/v1",
@@ -40570,15 +40570,25 @@ func init() {
       }
     },
     "revocationCreate": {
-      "description": "A Revocation creation request",
+      "description": "A Revocation creation request. The JTI, IDENTITY, and API_SESSION types require id. The CERTFP type takes either certPem with an optional expiresAt, or id and expiresAt.",
       "type": "object",
       "required": [
-        "id",
         "type"
       ],
       "properties": {
-        "id": {
+        "certPem": {
+          "description": "A single PEM encoded certificate to revoke. Only valid for the CERTFP type. The Revocation id is the certificate's SHA-1 fingerprint and it expires at expiresAt, or at the certificate's NotAfter time when expiresAt is not set.",
           "type": "string"
+        },
+        "expiresAt": {
+          "description": "The time the Revocation expires. Only valid for the CERTFP type. Required with id and optional with certPem.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "id": {
+          "description": "The id of the revoked subject. For the JTI type it is the jti claim of the token. For the IDENTITY type it is the identity id. For the API_SESSION type it is the API session id. For the CERTFP type it is the SHA-1 fingerprint of the certificate and requires expiresAt.",
+          "type": "string",
+          "x-nullable": true
         },
         "tags": {
           "$ref": "#/definitions/tags"
@@ -40625,7 +40635,8 @@ func init() {
       "enum": [
         "JTI",
         "IDENTITY",
-        "API_SESSION"
+        "API_SESSION",
+        "CERTFP"
       ]
     },
     "roleAttributeSourceUsage": {
@@ -42038,7 +42049,7 @@ func init() {
       "name": "Apache 2.0",
       "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
     },
-    "version": "0.36.0"
+    "version": "0.37.0"
   },
   "host": "demo.ziti.dev",
   "basePath": "/edge/management/v1",
@@ -82663,15 +82674,25 @@ func init() {
       }
     },
     "revocationCreate": {
-      "description": "A Revocation creation request",
+      "description": "A Revocation creation request. The JTI, IDENTITY, and API_SESSION types require id. The CERTFP type takes either certPem with an optional expiresAt, or id and expiresAt.",
       "type": "object",
       "required": [
-        "id",
         "type"
       ],
       "properties": {
-        "id": {
+        "certPem": {
+          "description": "A single PEM encoded certificate to revoke. Only valid for the CERTFP type. The Revocation id is the certificate's SHA-1 fingerprint and it expires at expiresAt, or at the certificate's NotAfter time when expiresAt is not set.",
           "type": "string"
+        },
+        "expiresAt": {
+          "description": "The time the Revocation expires. Only valid for the CERTFP type. Required with id and optional with certPem.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "id": {
+          "description": "The id of the revoked subject. For the JTI type it is the jti claim of the token. For the IDENTITY type it is the identity id. For the API_SESSION type it is the API session id. For the CERTFP type it is the SHA-1 fingerprint of the certificate and requires expiresAt.",
+          "type": "string",
+          "x-nullable": true
         },
         "tags": {
           "$ref": "#/definitions/tags"
@@ -82718,7 +82739,8 @@ func init() {
       "enum": [
         "JTI",
         "IDENTITY",
-        "API_SESSION"
+        "API_SESSION",
+        "CERTFP"
       ]
     },
     "roleAttributeSourceUsage": {

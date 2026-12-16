@@ -62,6 +62,9 @@ const (
 
 	// RevocationTypeEnumAPISESSION captures enum value "API_SESSION"
 	RevocationTypeEnumAPISESSION RevocationTypeEnum = "API_SESSION"
+
+	// RevocationTypeEnumCERTFP captures enum value "CERTFP"
+	RevocationTypeEnumCERTFP RevocationTypeEnum = "CERTFP"
 )
 
 // for schema
@@ -69,7 +72,7 @@ var revocationTypeEnumEnum []any
 
 func init() {
 	var res []RevocationTypeEnum
-	if err := json.Unmarshal([]byte(`["JTI","IDENTITY","API_SESSION"]`), &res); err != nil {
+	if err := json.Unmarshal([]byte(`["JTI","IDENTITY","API_SESSION","CERTFP"]`), &res); err != nil {
 		panic(err)
 	}
 	for _, v := range res {
