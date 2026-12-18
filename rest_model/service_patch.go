@@ -36,6 +36,7 @@ import (
 	"github.com/go-openapi/errors"
 	"github.com/go-openapi/strfmt"
 	"github.com/go-openapi/swag"
+	"github.com/go-openapi/validate"
 )
 
 // ServicePatch service patch
@@ -46,6 +47,9 @@ type ServicePatch struct {
 	// configs
 	Configs []string `json:"configs"`
 
+	// Whether the service is disabled. Identities don't see a disabled service through service policies, and no new circuits or terminators can be created for it.
+	Disabled *bool `json:"disabled,omitempty"`
+
 	// Describes whether connections must support end-to-end encryption on both sides of the connection. Read-only property, set at create.
 	EncryptionRequired bool `json:"encryptionRequired,omitempty"`
 
@@ -54,6 +58,13 @@ type ServicePatch struct {
 
 	// name
 	Name string `json:"name,omitempty"`
+
+	// Whether the service is out of service. It stays visible and intercepted and its existing connections continue, but new dials are refused with outOfServiceMessage. Clearing it clears outOfServiceMessage.
+	OutOfService *bool `json:"outOfService,omitempty"`
+
+	// Optional plain text given with dials refused while the service is out of service. Valid only while outOfService is true.
+	// Max Length: 1000
+	OutOfServiceMessage *string `json:"outOfServiceMessage,omitempty"`
 
 	// role attributes
 	RoleAttributes []string `json:"roleAttributes"`
@@ -69,6 +80,10 @@ type ServicePatch struct {
 func (m *ServicePatch) Validate(formats strfmt.Registry) error {
 	var res []error
 
+	if err := m.validateOutOfServiceMessage(formats); err != nil {
+		res = append(res, err)
+	}
+
 	if err := m.validateTags(formats); err != nil {
 		res = append(res, err)
 	}
@@ -76,6 +91,18 @@ func (m *ServicePatch) Validate(formats strfmt.Registry) error {
 	if len(res) > 0 {
 		return errors.CompositeValidationError(res...)
 	}
+	return nil
+}
+
+func (m *ServicePatch) validateOutOfServiceMessage(formats strfmt.Registry) error {
+	if swag.IsZero(m.OutOfServiceMessage) { // not required
+		return nil
+	}
+
+	if err := validate.MaxLength("outOfServiceMessage", "body", *m.OutOfServiceMessage, 1000); err != nil {
+		return err
+	}
+
 	return nil
 }
 

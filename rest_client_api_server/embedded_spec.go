@@ -10475,6 +10475,11 @@ func init() {
                 "type": "string"
               }
             },
+            "disabled": {
+              "description": "Whether the service is disabled. Identities don't see a disabled service through service policies, and no new circuits or terminators can be created for it.",
+              "type": "boolean",
+              "x-omitempty": false
+            },
             "encryptionRequired": {
               "description": "Describes whether connections must support end-to-end encryption on both sides of the connection. Read-only property, set at create.",
               "type": "boolean"
@@ -10484,6 +10489,16 @@ func init() {
             },
             "name": {
               "type": "string"
+            },
+            "outOfService": {
+              "description": "Whether the service is out of service. Returned by the management API only; the client API omits it.",
+              "type": "boolean",
+              "x-nullable": true
+            },
+            "outOfServiceMessage": {
+              "description": "The text given with dials refused while the service is out of service. Returned by the management API only; the client API omits it.",
+              "type": "string",
+              "x-nullable": true
             },
             "permissions": {
               "$ref": "#/definitions/dialBindArray"
@@ -10530,6 +10545,11 @@ func init() {
             "type": "string"
           }
         },
+        "disabled": {
+          "description": "Whether the service is disabled. Identities don't see a disabled service through service policies, and no new circuits or terminators can be created for it.",
+          "type": "boolean",
+          "x-nullable": true
+        },
         "encryptionRequired": {
           "description": "Describes whether connections must support end-to-end encryption on both sides of the connection. Read-only property, set at create.",
           "type": "boolean"
@@ -10539,6 +10559,17 @@ func init() {
         },
         "name": {
           "type": "string"
+        },
+        "outOfService": {
+          "description": "Whether the service is out of service. It stays visible and intercepted and its existing connections continue, but new dials are refused with outOfServiceMessage. Clearing it clears outOfServiceMessage.",
+          "type": "boolean",
+          "x-nullable": true
+        },
+        "outOfServiceMessage": {
+          "description": "Optional plain text given with dials refused while the service is out of service. Valid only while outOfService is true.",
+          "type": "string",
+          "maxLength": 1000,
+          "x-nullable": true
         },
         "roleAttributes": {
           "type": "array",
@@ -10566,6 +10597,11 @@ func init() {
             "type": "string"
           }
         },
+        "disabled": {
+          "description": "Whether the service is disabled. Identities don't see a disabled service through service policies, and no new circuits or terminators can be created for it.",
+          "type": "boolean",
+          "x-nullable": true
+        },
         "encryptionRequired": {
           "description": "Describes whether connections must support end-to-end encryption on both sides of the connection. Read-only property, set at create.",
           "type": "boolean"
@@ -10575,6 +10611,17 @@ func init() {
         },
         "name": {
           "type": "string"
+        },
+        "outOfService": {
+          "description": "Whether the service is out of service. It stays visible and intercepted and its existing connections continue, but new dials are refused with outOfServiceMessage. Clearing it clears outOfServiceMessage.",
+          "type": "boolean",
+          "x-nullable": true
+        },
+        "outOfServiceMessage": {
+          "description": "Optional plain text given with dials refused while the service is out of service. Valid only while outOfService is true.",
+          "type": "string",
+          "maxLength": 1000,
+          "x-nullable": true
         },
         "roleAttributes": {
           "type": "array",
@@ -21436,6 +21483,11 @@ func init() {
                 "type": "string"
               }
             },
+            "disabled": {
+              "description": "Whether the service is disabled. Identities don't see a disabled service through service policies, and no new circuits or terminators can be created for it.",
+              "type": "boolean",
+              "x-omitempty": false
+            },
             "encryptionRequired": {
               "description": "Describes whether connections must support end-to-end encryption on both sides of the connection. Read-only property, set at create.",
               "type": "boolean"
@@ -21445,6 +21497,16 @@ func init() {
             },
             "name": {
               "type": "string"
+            },
+            "outOfService": {
+              "description": "Whether the service is out of service. Returned by the management API only; the client API omits it.",
+              "type": "boolean",
+              "x-nullable": true
+            },
+            "outOfServiceMessage": {
+              "description": "The text given with dials refused while the service is out of service. Returned by the management API only; the client API omits it.",
+              "type": "string",
+              "x-nullable": true
             },
             "permissions": {
               "$ref": "#/definitions/dialBindArray"
@@ -21491,6 +21553,11 @@ func init() {
             "type": "string"
           }
         },
+        "disabled": {
+          "description": "Whether the service is disabled. Identities don't see a disabled service through service policies, and no new circuits or terminators can be created for it.",
+          "type": "boolean",
+          "x-nullable": true
+        },
         "encryptionRequired": {
           "description": "Describes whether connections must support end-to-end encryption on both sides of the connection. Read-only property, set at create.",
           "type": "boolean"
@@ -21500,6 +21567,17 @@ func init() {
         },
         "name": {
           "type": "string"
+        },
+        "outOfService": {
+          "description": "Whether the service is out of service. It stays visible and intercepted and its existing connections continue, but new dials are refused with outOfServiceMessage. Clearing it clears outOfServiceMessage.",
+          "type": "boolean",
+          "x-nullable": true
+        },
+        "outOfServiceMessage": {
+          "description": "Optional plain text given with dials refused while the service is out of service. Valid only while outOfService is true.",
+          "type": "string",
+          "maxLength": 1000,
+          "x-nullable": true
         },
         "roleAttributes": {
           "type": "array",
@@ -21527,6 +21605,11 @@ func init() {
             "type": "string"
           }
         },
+        "disabled": {
+          "description": "Whether the service is disabled. Identities don't see a disabled service through service policies, and no new circuits or terminators can be created for it.",
+          "type": "boolean",
+          "x-nullable": true
+        },
         "encryptionRequired": {
           "description": "Describes whether connections must support end-to-end encryption on both sides of the connection. Read-only property, set at create.",
           "type": "boolean"
@@ -21536,6 +21619,17 @@ func init() {
         },
         "name": {
           "type": "string"
+        },
+        "outOfService": {
+          "description": "Whether the service is out of service. It stays visible and intercepted and its existing connections continue, but new dials are refused with outOfServiceMessage. Clearing it clears outOfServiceMessage.",
+          "type": "boolean",
+          "x-nullable": true
+        },
+        "outOfServiceMessage": {
+          "description": "Optional plain text given with dials refused while the service is out of service. Valid only while outOfService is true.",
+          "type": "string",
+          "maxLength": 1000,
+          "x-nullable": true
         },
         "roleAttributes": {
           "type": "array",

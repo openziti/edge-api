@@ -54,6 +54,9 @@ type ServiceDetail struct {
 	// Required: true
 	Configs []string `json:"configs"`
 
+	// Whether the service is disabled. Identities don't see a disabled service through service policies, and no new circuits or terminators can be created for it.
+	Disabled bool `json:"disabled"`
+
 	// Describes whether connections must support end-to-end encryption on both sides of the connection. Read-only property, set at create.
 	// Required: true
 	EncryptionRequired *bool `json:"encryptionRequired"`
@@ -65,6 +68,12 @@ type ServiceDetail struct {
 	// name
 	// Required: true
 	Name *string `json:"name"`
+
+	// Whether the service is out of service. Returned by the management API only; the client API omits it.
+	OutOfService *bool `json:"outOfService,omitempty"`
+
+	// The text given with dials refused while the service is out of service. Returned by the management API only; the client API omits it.
+	OutOfServiceMessage *string `json:"outOfServiceMessage,omitempty"`
 
 	// permissions
 	// Required: true
@@ -98,11 +107,17 @@ func (m *ServiceDetail) UnmarshalJSON(raw []byte) error {
 
 		Configs []string `json:"configs"`
 
+		Disabled bool `json:"disabled"`
+
 		EncryptionRequired *bool `json:"encryptionRequired"`
 
 		MaxIdleTimeMillis *int64 `json:"maxIdleTimeMillis"`
 
 		Name *string `json:"name"`
+
+		OutOfService *bool `json:"outOfService,omitempty"`
+
+		OutOfServiceMessage *string `json:"outOfServiceMessage,omitempty"`
 
 		Permissions DialBindArray `json:"permissions"`
 
@@ -120,11 +135,17 @@ func (m *ServiceDetail) UnmarshalJSON(raw []byte) error {
 
 	m.Configs = dataAO1.Configs
 
+	m.Disabled = dataAO1.Disabled
+
 	m.EncryptionRequired = dataAO1.EncryptionRequired
 
 	m.MaxIdleTimeMillis = dataAO1.MaxIdleTimeMillis
 
 	m.Name = dataAO1.Name
+
+	m.OutOfService = dataAO1.OutOfService
+
+	m.OutOfServiceMessage = dataAO1.OutOfServiceMessage
 
 	m.Permissions = dataAO1.Permissions
 
@@ -151,11 +172,17 @@ func (m ServiceDetail) MarshalJSON() ([]byte, error) {
 
 		Configs []string `json:"configs"`
 
+		Disabled bool `json:"disabled"`
+
 		EncryptionRequired *bool `json:"encryptionRequired"`
 
 		MaxIdleTimeMillis *int64 `json:"maxIdleTimeMillis"`
 
 		Name *string `json:"name"`
+
+		OutOfService *bool `json:"outOfService,omitempty"`
+
+		OutOfServiceMessage *string `json:"outOfServiceMessage,omitempty"`
 
 		Permissions DialBindArray `json:"permissions"`
 
@@ -170,11 +197,17 @@ func (m ServiceDetail) MarshalJSON() ([]byte, error) {
 
 	dataAO1.Configs = m.Configs
 
+	dataAO1.Disabled = m.Disabled
+
 	dataAO1.EncryptionRequired = m.EncryptionRequired
 
 	dataAO1.MaxIdleTimeMillis = m.MaxIdleTimeMillis
 
 	dataAO1.Name = m.Name
+
+	dataAO1.OutOfService = m.OutOfService
+
+	dataAO1.OutOfServiceMessage = m.OutOfServiceMessage
 
 	dataAO1.Permissions = m.Permissions
 
