@@ -91,6 +91,14 @@ definitions:
             description: Whether the service is disabled. Identities don't see a disabled service through service policies, and no new circuits or terminators can be created for it.
             type: boolean
             x-omitempty: false
+          outOfService:
+            description: Whether the service is out of service. Returned by the management API only; the client API omits it.
+            type: boolean
+            x-nullable: true
+          outOfServiceMessage:
+            description: The text given with dials refused while the service is out of service. Returned by the management API only; the client API omits it.
+            type: string
+            x-nullable: true
           postureQueries:
             type: array
             items:

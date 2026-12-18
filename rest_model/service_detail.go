@@ -69,6 +69,12 @@ type ServiceDetail struct {
 	// Required: true
 	Name *string `json:"name"`
 
+	// Whether the service is out of service. Returned by the management API only; the client API omits it.
+	OutOfService *bool `json:"outOfService,omitempty"`
+
+	// The text given with dials refused while the service is out of service. Returned by the management API only; the client API omits it.
+	OutOfServiceMessage *string `json:"outOfServiceMessage,omitempty"`
+
 	// permissions
 	// Required: true
 	Permissions DialBindArray `json:"permissions"`
@@ -109,6 +115,10 @@ func (m *ServiceDetail) UnmarshalJSON(raw []byte) error {
 
 		Name *string `json:"name"`
 
+		OutOfService *bool `json:"outOfService,omitempty"`
+
+		OutOfServiceMessage *string `json:"outOfServiceMessage,omitempty"`
+
 		Permissions DialBindArray `json:"permissions"`
 
 		PostureQueries []*PostureQueries `json:"postureQueries"`
@@ -132,6 +142,10 @@ func (m *ServiceDetail) UnmarshalJSON(raw []byte) error {
 	m.MaxIdleTimeMillis = dataAO1.MaxIdleTimeMillis
 
 	m.Name = dataAO1.Name
+
+	m.OutOfService = dataAO1.OutOfService
+
+	m.OutOfServiceMessage = dataAO1.OutOfServiceMessage
 
 	m.Permissions = dataAO1.Permissions
 
@@ -166,6 +180,10 @@ func (m ServiceDetail) MarshalJSON() ([]byte, error) {
 
 		Name *string `json:"name"`
 
+		OutOfService *bool `json:"outOfService,omitempty"`
+
+		OutOfServiceMessage *string `json:"outOfServiceMessage,omitempty"`
+
 		Permissions DialBindArray `json:"permissions"`
 
 		PostureQueries []*PostureQueries `json:"postureQueries"`
@@ -186,6 +204,10 @@ func (m ServiceDetail) MarshalJSON() ([]byte, error) {
 	dataAO1.MaxIdleTimeMillis = m.MaxIdleTimeMillis
 
 	dataAO1.Name = m.Name
+
+	dataAO1.OutOfService = m.OutOfService
+
+	dataAO1.OutOfServiceMessage = m.OutOfServiceMessage
 
 	dataAO1.Permissions = m.Permissions
 

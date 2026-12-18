@@ -61,6 +61,13 @@ type ServiceCreate struct {
 	// Required: true
 	Name *string `json:"name"`
 
+	// Whether the service is out of service. It stays visible and intercepted and its existing connections continue, but new dials are refused with outOfServiceMessage. Clearing it clears outOfServiceMessage.
+	OutOfService *bool `json:"outOfService,omitempty"`
+
+	// Optional plain text given with dials refused while the service is out of service. Valid only while outOfService is true.
+	// Max Length: 1000
+	OutOfServiceMessage *string `json:"outOfServiceMessage,omitempty"`
+
 	// role attributes
 	RoleAttributes []string `json:"roleAttributes"`
 
@@ -80,6 +87,10 @@ func (m *ServiceCreate) Validate(formats strfmt.Registry) error {
 	}
 
 	if err := m.validateName(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateOutOfServiceMessage(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -105,6 +116,18 @@ func (m *ServiceCreate) validateEncryptionRequired(formats strfmt.Registry) erro
 func (m *ServiceCreate) validateName(formats strfmt.Registry) error {
 
 	if err := validate.Required("name", "body", m.Name); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (m *ServiceCreate) validateOutOfServiceMessage(formats strfmt.Registry) error {
+	if swag.IsZero(m.OutOfServiceMessage) { // not required
+		return nil
+	}
+
+	if err := validate.MaxLength("outOfServiceMessage", "body", *m.OutOfServiceMessage, 1000); err != nil {
 		return err
 	}
 

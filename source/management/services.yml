@@ -370,6 +370,15 @@ definitions:
         type: boolean
         x-nullable: true
         description: Whether the service is disabled. Identities don't see a disabled service through service policies, and no new circuits or terminators can be created for it.
+      outOfService:
+        type: boolean
+        x-nullable: true
+        description: Whether the service is out of service. It stays visible and intercepted and its existing connections continue, but new dials are refused with outOfServiceMessage. Clearing it clears outOfServiceMessage.
+      outOfServiceMessage:
+        type: string
+        x-nullable: true
+        maxLength: 1000
+        description: Optional plain text given with dials refused while the service is out of service. Valid only while outOfService is true.
       tags:
         $ref: '../shared/base-entity.yml#/definitions/tags'
   serviceUpdate:
@@ -398,6 +407,15 @@ definitions:
         type: boolean
         x-nullable: true
         description: Whether the service is disabled. Identities don't see a disabled service through service policies, and no new circuits or terminators can be created for it.
+      outOfService:
+        type: boolean
+        x-nullable: true
+        description: Whether the service is out of service. It stays visible and intercepted and its existing connections continue, but new dials are refused with outOfServiceMessage. Clearing it clears outOfServiceMessage.
+      outOfServiceMessage:
+        type: string
+        x-nullable: true
+        maxLength: 1000
+        description: Optional plain text given with dials refused while the service is out of service. Valid only while outOfService is true.
       tags:
         $ref: '../shared/base-entity.yml#/definitions/tags'
   servicePatch:
@@ -424,5 +442,14 @@ definitions:
         type: boolean
         x-nullable: true
         description: Whether the service is disabled. Identities don't see a disabled service through service policies, and no new circuits or terminators can be created for it.
+      outOfService:
+        type: boolean
+        x-nullable: true
+        description: Whether the service is out of service. It stays visible and intercepted and its existing connections continue, but new dials are refused with outOfServiceMessage. Clearing it clears outOfServiceMessage.
+      outOfServiceMessage:
+        type: string
+        x-nullable: true
+        maxLength: 1000
+        description: Optional plain text given with dials refused while the service is out of service. Valid only while outOfService is true.
       tags:
         $ref: '../shared/base-entity.yml#/definitions/tags'
