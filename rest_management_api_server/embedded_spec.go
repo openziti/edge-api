@@ -11981,7 +11981,7 @@ func init() {
             ]
           }
         ],
-        "description": "Deletes a custom E2EE mode by id. A built-in mode can't be deleted and returns a 400. Requires admin access.",
+        "description": "Deletes a custom E2EE mode by id and removes its name from the e2ee.allowedModes Network Setting. A mode that is the only entry in e2ee.allowedModes can't be deleted and returns a 409. A built-in mode can't be deleted and returns a 400. Requires admin access.",
         "tags": [
           "E2ee Mode"
         ],
@@ -12108,6 +12108,40 @@ func init() {
                   "causeMessage": "",
                   "code": "NOT_FOUND",
                   "message": "The resource requested was not found or is no longer available",
+                  "requestId": "270908d6-f2ef-4577-b973-67bec18ae376"
+                },
+                "meta": {
+                  "apiEnrollmentVersion": "0.0.1",
+                  "apiVersion": "0.0.1"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The resource requested to be removed/altered cannot be as it is referenced by another object.",
+            "schema": {
+              "$ref": "#/definitions/apiErrorEnvelope"
+            },
+            "headers": {
+              "WWW-Authenticate": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Denotes different type of security token related information"
+              }
+            },
+            "examples": {
+              "application/json": {
+                "error": {
+                  "args": {
+                    "urlVars": {
+                      "id": "71a3000f-7dda-491a-9b90-a19f4ee6c406"
+                    }
+                  },
+                  "causeMessage": "referenced by /some-resource/05f4f710-c155-4a74-86d5-77558eb9cb42",
+                  "code": "CONFLICT_CANNOT_MODIFY_REFERENCED",
+                  "message": "The resource cannot be deleted/modified. Remove all referencing resources first.",
                   "requestId": "270908d6-f2ef-4577-b973-67bec18ae376"
                 },
                 "meta": {
@@ -56230,7 +56264,7 @@ func init() {
             ]
           }
         ],
-        "description": "Deletes a custom E2EE mode by id. A built-in mode can't be deleted and returns a 400. Requires admin access.",
+        "description": "Deletes a custom E2EE mode by id and removes its name from the e2ee.allowedModes Network Setting. A mode that is the only entry in e2ee.allowedModes can't be deleted and returns a 409. A built-in mode can't be deleted and returns a 400. Requires admin access.",
         "tags": [
           "E2ee Mode"
         ],
@@ -56357,6 +56391,40 @@ func init() {
                   "causeMessage": "",
                   "code": "NOT_FOUND",
                   "message": "The resource requested was not found or is no longer available",
+                  "requestId": "270908d6-f2ef-4577-b973-67bec18ae376"
+                },
+                "meta": {
+                  "apiEnrollmentVersion": "0.0.1",
+                  "apiVersion": "0.0.1"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The resource requested to be removed/altered cannot be as it is referenced by another object.",
+            "schema": {
+              "$ref": "#/definitions/apiErrorEnvelope"
+            },
+            "headers": {
+              "WWW-Authenticate": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Denotes different type of security token related information"
+              }
+            },
+            "examples": {
+              "application/json": {
+                "error": {
+                  "args": {
+                    "urlVars": {
+                      "id": "71a3000f-7dda-491a-9b90-a19f4ee6c406"
+                    }
+                  },
+                  "causeMessage": "referenced by /some-resource/05f4f710-c155-4a74-86d5-77558eb9cb42",
+                  "code": "CONFLICT_CANNOT_MODIFY_REFERENCED",
+                  "message": "The resource cannot be deleted/modified. Remove all referencing resources first.",
                   "requestId": "270908d6-f2ef-4577-b973-67bec18ae376"
                 },
                 "meta": {

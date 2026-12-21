@@ -144,7 +144,7 @@ func (a *Client) CreateE2eeMode(params *CreateE2eeModeParams, authInfo runtime.C
 /*
 DeleteE2eeMode deletes an e2 e e mode
 
-Deletes a custom E2EE mode by id. A built-in mode can't be deleted and returns a 400. Requires admin access.
+Deletes a custom E2EE mode by id and removes its name from the e2ee.allowedModes Network Setting. A mode that is the only entry in e2ee.allowedModes can't be deleted and returns a 409. A built-in mode can't be deleted and returns a 400. Requires admin access.
 */
 func (a *Client) DeleteE2eeMode(params *DeleteE2eeModeParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*DeleteE2eeModeOK, error) {
 	// NOTE: parameters are not validated before sending

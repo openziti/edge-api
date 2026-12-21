@@ -58,7 +58,7 @@ func NewDeleteE2eeMode(ctx *middleware.Context, handler DeleteE2eeModeHandler) *
 
 # Delete an E2EE mode
 
-Deletes a custom E2EE mode by id. A built-in mode can't be deleted and returns a 400. Requires admin access.
+Deletes a custom E2EE mode by id and removes its name from the e2ee.allowedModes Network Setting. A mode that is the only entry in e2ee.allowedModes can't be deleted and returns a 409. A built-in mode can't be deleted and returns a 400. Requires admin access.
 */
 type DeleteE2eeMode struct {
 	Context *middleware.Context

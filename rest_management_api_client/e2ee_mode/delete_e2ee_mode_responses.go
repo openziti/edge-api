@@ -74,6 +74,12 @@ func (o *DeleteE2eeModeReader) ReadResponse(response runtime.ClientResponse, con
 			return nil, err
 		}
 		return nil, result
+	case 409:
+		result := NewDeleteE2eeModeConflict()
+		if err := result.readResponse(response, consumer, o.formats); err != nil {
+			return nil, err
+		}
+		return nil, result
 	case 429:
 		result := NewDeleteE2eeModeTooManyRequests()
 		if err := result.readResponse(response, consumer, o.formats); err != nil {
@@ -509,6 +515,115 @@ func (o *DeleteE2eeModeNotFound) readResponse(response runtime.ClientResponse, c
 
 // bindHeaderDeleteE2eeModeNotFound binds the response header WWW-Authenticate
 func (o *DeleteE2eeModeNotFound) bindHeaderWWWAuthenticate(hdr string, formats strfmt.Registry) ([]string, error) {
+	wWWAuthenticateIV := hdr
+
+	var (
+		wWWAuthenticateIC []string
+	)
+	// items.CollectionFormat: ""
+	wWWAuthenticateIR := swag.SplitByFormat(wWWAuthenticateIV, "")
+
+	for _, wWWAuthenticateIIV := range wWWAuthenticateIR {
+
+		// convert split string to string
+		wWWAuthenticateIIC := wWWAuthenticateIIV                          // string as string
+		wWWAuthenticateIC = append(wWWAuthenticateIC, wWWAuthenticateIIC) // roll-up string into []string
+	}
+
+	return wWWAuthenticateIC, nil
+}
+
+// NewDeleteE2eeModeConflict creates a DeleteE2eeModeConflict with default headers values
+func NewDeleteE2eeModeConflict() *DeleteE2eeModeConflict {
+	return &DeleteE2eeModeConflict{}
+}
+
+/*
+DeleteE2eeModeConflict describes a response with status code 409, with default header values.
+
+The resource requested to be removed/altered cannot be as it is referenced by another object.
+*/
+type DeleteE2eeModeConflict struct {
+
+	/* Denotes different type of security token related information
+	 */
+	WWWAuthenticate []string
+
+	Payload *rest_model.APIErrorEnvelope
+}
+
+// IsSuccess returns true when this delete e2ee mode conflict response has a 2xx status code
+func (o *DeleteE2eeModeConflict) IsSuccess() bool {
+	return false
+}
+
+// IsRedirect returns true when this delete e2ee mode conflict response has a 3xx status code
+func (o *DeleteE2eeModeConflict) IsRedirect() bool {
+	return false
+}
+
+// IsClientError returns true when this delete e2ee mode conflict response has a 4xx status code
+func (o *DeleteE2eeModeConflict) IsClientError() bool {
+	return true
+}
+
+// IsServerError returns true when this delete e2ee mode conflict response has a 5xx status code
+func (o *DeleteE2eeModeConflict) IsServerError() bool {
+	return false
+}
+
+// IsCode returns true when this delete e2ee mode conflict response a status code equal to that given
+func (o *DeleteE2eeModeConflict) IsCode(code int) bool {
+	return code == 409
+}
+
+// Code gets the status code for the delete e2ee mode conflict response
+func (o *DeleteE2eeModeConflict) Code() int {
+	return 409
+}
+
+func (o *DeleteE2eeModeConflict) Error() string {
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[DELETE /e2ee-modes/{id}][%d] deleteE2eeModeConflict %s", 409, payload)
+}
+
+func (o *DeleteE2eeModeConflict) String() string {
+	payload, _ := json.Marshal(o.Payload)
+	return fmt.Sprintf("[DELETE /e2ee-modes/{id}][%d] deleteE2eeModeConflict %s", 409, payload)
+}
+
+func (o *DeleteE2eeModeConflict) GetPayload() *rest_model.APIErrorEnvelope {
+	return o.Payload
+}
+
+func (o *DeleteE2eeModeConflict) readResponse(response runtime.ClientResponse, consumer runtime.Consumer, formats strfmt.Registry) error {
+
+	// hydrates response header WWW-Authenticate
+	hdrWWWAuthenticate := response.GetHeader("WWW-Authenticate")
+
+	if hdrWWWAuthenticate != "" {
+
+		// binding header items for WWW-Authenticate
+		valWWWAuthenticate, err := o.bindHeaderWWWAuthenticate(hdrWWWAuthenticate, formats)
+		if err != nil {
+			return err
+		}
+
+		o.WWWAuthenticate = valWWWAuthenticate
+	}
+
+	o.Payload = new(rest_model.APIErrorEnvelope)
+
+	// response payload
+	if err := consumer.Consume(response.Body(), o.Payload); err != nil && !stderrors.Is(err, io.EOF) {
+		return err
+	}
+
+	return nil
+}
+
+// bindHeaderDeleteE2eeModeConflict binds the response header WWW-Authenticate
+func (o *DeleteE2eeModeConflict) bindHeaderWWWAuthenticate(hdr string, formats strfmt.Registry) ([]string, error) {
 	wWWAuthenticateIV := hdr
 
 	var (

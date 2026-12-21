@@ -346,6 +346,83 @@ func (o *DeleteE2eeModeNotFound) WriteResponse(rw http.ResponseWriter, producer 
 	}
 }
 
+// DeleteE2eeModeConflictCode is the HTTP code returned for type DeleteE2eeModeConflict
+const DeleteE2eeModeConflictCode int = 409
+
+/*
+DeleteE2eeModeConflict The resource requested to be removed/altered cannot be as it is referenced by another object.
+
+swagger:response deleteE2eeModeConflict
+*/
+type DeleteE2eeModeConflict struct {
+	/*Denotes different type of security token related information
+
+	 */
+	WWWAuthenticate []string `json:"WWW-Authenticate"`
+
+	/*
+	  In: Body
+	*/
+	Payload *rest_model.APIErrorEnvelope `json:"body,omitempty"`
+}
+
+// NewDeleteE2eeModeConflict creates DeleteE2eeModeConflict with default headers values
+func NewDeleteE2eeModeConflict() *DeleteE2eeModeConflict {
+
+	return &DeleteE2eeModeConflict{}
+}
+
+// WithWWWAuthenticate adds the wWWAuthenticate to the delete e2ee mode conflict response
+func (o *DeleteE2eeModeConflict) WithWWWAuthenticate(wWWAuthenticate []string) *DeleteE2eeModeConflict {
+	o.WWWAuthenticate = wWWAuthenticate
+	return o
+}
+
+// SetWWWAuthenticate sets the wWWAuthenticate to the delete e2ee mode conflict response
+func (o *DeleteE2eeModeConflict) SetWWWAuthenticate(wWWAuthenticate []string) {
+	o.WWWAuthenticate = wWWAuthenticate
+}
+
+// WithPayload adds the payload to the delete e2ee mode conflict response
+func (o *DeleteE2eeModeConflict) WithPayload(payload *rest_model.APIErrorEnvelope) *DeleteE2eeModeConflict {
+	o.Payload = payload
+	return o
+}
+
+// SetPayload sets the payload to the delete e2ee mode conflict response
+func (o *DeleteE2eeModeConflict) SetPayload(payload *rest_model.APIErrorEnvelope) {
+	o.Payload = payload
+}
+
+// WriteResponse to the client
+func (o *DeleteE2eeModeConflict) WriteResponse(rw http.ResponseWriter, producer runtime.Producer) {
+
+	// response header WWW-Authenticate
+
+	var wWWAuthenticateIR []string
+	for _, wWWAuthenticateI := range o.WWWAuthenticate {
+		wWWAuthenticateIS := wWWAuthenticateI
+		if wWWAuthenticateIS != "" {
+			wWWAuthenticateIR = append(wWWAuthenticateIR, wWWAuthenticateIS)
+		}
+	}
+	wWWAuthenticate := swag.JoinByFormat(wWWAuthenticateIR, "")
+	if len(wWWAuthenticate) > 0 {
+		hv := wWWAuthenticate[0]
+		if hv != "" {
+			rw.Header().Set("WWW-Authenticate", hv)
+		}
+	}
+
+	rw.WriteHeader(409)
+	if o.Payload != nil {
+		payload := o.Payload
+		if err := producer.Produce(rw, payload); err != nil {
+			panic(err) // let the recovery middleware deal with this
+		}
+	}
+}
+
 // DeleteE2eeModeTooManyRequestsCode is the HTTP code returned for type DeleteE2eeModeTooManyRequests
 const DeleteE2eeModeTooManyRequestsCode int = 429
 
