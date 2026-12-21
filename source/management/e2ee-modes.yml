@@ -1,0 +1,259 @@
+---
+paths:
+  e2ee-modes:
+    get:
+      summary: List E2EE modes
+      description: >-
+        Retrieves a list of end-to-end encryption (E2EE) modes. Supports filtering, sorting, and pagination.
+        The list holds the built-in modes and every custom mode. Requires admin access.
+      security:
+        - ztSession: [ ]
+        - oauth2: [ openid ]
+      tags:
+        - E2ee Mode
+      operationId: listE2eeModes
+      parameters:
+        - $ref: '../shared/parameters.yml#/limit'
+        - $ref: '../shared/parameters.yml#/offset'
+        - $ref: '../shared/parameters.yml#/filter'
+      responses:
+        '200':
+          $ref: '#/responses/listE2eeModes'
+        '401':
+          $ref: '../shared/standard-responses.yml#/responses/unauthorizedResponse'
+        '400':
+          $ref: '../shared/standard-responses.yml#/responses/badRequestResponse'
+        '429':
+          $ref: '../shared/standard-responses.yml#/responses/rateLimitedResponse'
+        '503':
+          $ref: '../shared/standard-responses.yml#/responses/serverUnavailableResponse'
+
+    post:
+      summary: Create an E2EE mode
+      description: >-
+        Creates a custom E2EE mode. The name is set here and can't be changed afterward. The name legacy is
+        reserved. Requires admin access.
+      security:
+        - ztSession: [ ]
+        - oauth2: [ openid ]
+      tags:
+        - E2ee Mode
+      operationId: createE2eeMode
+      parameters:
+        - name: e2eeMode
+          in: body
+          required: true
+          description: An E2EE mode to create
+          schema:
+            $ref: '#/definitions/e2eeModeCreate'
+      responses:
+        '201':
+          $ref: '../shared/standard-responses.yml#/responses/createResponse'
+        '400':
+          $ref: '../shared/standard-responses.yml#/responses/badRequestResponse'
+        '401':
+          $ref: '../shared/standard-responses.yml#/responses/unauthorizedResponse'
+        '429':
+          $ref: '../shared/standard-responses.yml#/responses/rateLimitedResponse'
+        '503':
+          $ref: '../shared/standard-responses.yml#/responses/serverUnavailableResponse'
+
+  e2ee-modes-id:
+    parameters:
+      - $ref: '../shared/parameters.yml#/id'
+    get:
+      summary: Retrieves a single E2EE mode
+      description: Retrieves a single E2EE mode by id. Requires admin access.
+      security:
+        - ztSession: [ ]
+        - oauth2: [ openid ]
+      tags:
+        - E2ee Mode
+      operationId: detailE2eeMode
+      responses:
+        '200':
+          $ref: '#/responses/detailE2eeMode'
+        '404':
+          $ref: '../shared/standard-responses.yml#/responses/notFoundResponse'
+        '401':
+          $ref: '../shared/standard-responses.yml#/responses/unauthorizedResponse'
+        '429':
+          $ref: '../shared/standard-responses.yml#/responses/rateLimitedResponse'
+        '503':
+          $ref: '../shared/standard-responses.yml#/responses/serverUnavailableResponse'
+
+    put:
+      summary: Update all fields on an E2EE mode
+      description: >-
+        Replaces the description and tags of a custom E2EE mode. A built-in mode can't be updated and
+        returns a 400. Requires admin access.
+      security:
+        - ztSession: [ ]
+        - oauth2: [ openid ]
+      tags:
+        - E2ee Mode
+      operationId: updateE2eeMode
+      parameters:
+        - name: e2eeMode
+          in: body
+          required: true
+          description: An E2EE mode update object
+          schema:
+            $ref: '#/definitions/e2eeModeUpdate'
+      responses:
+        '200':
+          $ref: '../shared/standard-responses.yml#/responses/updateResponse'
+        '400':
+          $ref: '../shared/standard-responses.yml#/responses/badRequestResponse'
+        '404':
+          $ref: '../shared/standard-responses.yml#/responses/notFoundResponse'
+        '401':
+          $ref: '../shared/standard-responses.yml#/responses/unauthorizedResponse'
+        '429':
+          $ref: '../shared/standard-responses.yml#/responses/rateLimitedResponse'
+        '503':
+          $ref: '../shared/standard-responses.yml#/responses/serverUnavailableResponse'
+
+    patch:
+      summary: Update the supplied fields on an E2EE mode
+      description: >-
+        Updates the supplied fields of a custom E2EE mode. A built-in mode can't be updated and returns a
+        400. Requires admin access.
+      security:
+        - ztSession: [ ]
+        - oauth2: [ openid ]
+      tags:
+        - E2ee Mode
+      operationId: patchE2eeMode
+      parameters:
+        - name: e2eeMode
+          in: body
+          required: true
+          description: An E2EE mode patch object
+          schema:
+            $ref: '#/definitions/e2eeModePatch'
+      responses:
+        '200':
+          $ref: '../shared/standard-responses.yml#/responses/patchResponse'
+        '400':
+          $ref: '../shared/standard-responses.yml#/responses/badRequestResponse'
+        '404':
+          $ref: '../shared/standard-responses.yml#/responses/notFoundResponse'
+        '401':
+          $ref: '../shared/standard-responses.yml#/responses/unauthorizedResponse'
+        '429':
+          $ref: '../shared/standard-responses.yml#/responses/rateLimitedResponse'
+        '503':
+          $ref: '../shared/standard-responses.yml#/responses/serverUnavailableResponse'
+
+    delete:
+      summary: Delete an E2EE mode
+      description: >-
+        Deletes a custom E2EE mode by id. A built-in mode can't be deleted and returns a 400. Requires
+        admin access.
+      security:
+        - ztSession: [ ]
+        - oauth2: [ openid ]
+      tags:
+        - E2ee Mode
+      operationId: deleteE2eeMode
+      responses:
+        '200':
+          $ref: '../shared/standard-responses.yml#/responses/deleteResponse'
+        '400':
+          $ref: '../shared/standard-responses.yml#/responses/badRequestResponse'
+        '401':
+          $ref: '../shared/standard-responses.yml#/responses/unauthorizedResponse'
+        '404':
+          $ref: '../shared/standard-responses.yml#/responses/notFoundResponse'
+        '429':
+          $ref: '../shared/standard-responses.yml#/responses/rateLimitedResponse'
+        '503':
+          $ref: '../shared/standard-responses.yml#/responses/serverUnavailableResponse'
+
+responses:
+  listE2eeModes:
+    description: A list of E2EE modes
+    schema:
+      $ref: '#/definitions/listE2eeModesEnvelope'
+  detailE2eeMode:
+    description: A single E2EE mode
+    schema:
+      $ref: '#/definitions/detailE2eeModeEnvelope'
+
+definitions:
+  listE2eeModesEnvelope:
+    type: object
+    required:
+      - meta
+      - data
+    properties:
+      meta:
+        $ref: '../shared/standard-responses.yml#/definitions/meta'
+      data:
+        $ref: '#/definitions/e2eeModeList'
+  detailE2eeModeEnvelope:
+    type: object
+    required:
+      - meta
+      - data
+    properties:
+      meta:
+        $ref: '../shared/standard-responses.yml#/definitions/meta'
+      data:
+        $ref: '#/definitions/e2eeModeDetail'
+  e2eeModeList:
+    description: An array of E2EE modes
+    type: array
+    items:
+      $ref: '#/definitions/e2eeModeDetail'
+  e2eeModeDetail:
+    description: An E2EE mode
+    type: object
+    allOf:
+      - $ref: '../shared/base-entity.yml#/definitions/baseEntity'
+      - type: object
+        required:
+          - name
+          - description
+          - builtIn
+        properties:
+          name:
+            description: The name an endpoint sends to say it supports the mode
+            type: string
+            example: tls13
+          description:
+            type: string
+          builtIn:
+            description: True for a mode every network has. A built-in mode can't be updated or deleted.
+            type: boolean
+  e2eeModeCreate:
+    description: An E2EE mode create object
+    type: object
+    required:
+      - name
+    properties:
+      tags:
+        $ref: '../shared/base-entity.yml#/definitions/tags'
+      name:
+        description: 1 to 64 characters from a-z, 0-9, and '-'. The name legacy is reserved.
+        type: string
+        example: my-mode
+      description:
+        type: string
+  e2eeModeUpdate:
+    description: An E2EE mode update object
+    type: object
+    properties:
+      tags:
+        $ref: '../shared/base-entity.yml#/definitions/tags'
+      description:
+        type: string
+  e2eeModePatch:
+    description: An E2EE mode patch object
+    type: object
+    properties:
+      tags:
+        $ref: '../shared/base-entity.yml#/definitions/tags'
+      description:
+        type: string

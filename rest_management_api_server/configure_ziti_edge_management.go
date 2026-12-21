@@ -46,6 +46,7 @@ import (
 	"github.com/openziti/edge-api/rest_management_api_server/operations/current_api_session"
 	"github.com/openziti/edge-api/rest_management_api_server/operations/current_identity"
 	"github.com/openziti/edge-api/rest_management_api_server/operations/database"
+	"github.com/openziti/edge-api/rest_management_api_server/operations/e2ee_mode"
 	"github.com/openziti/edge-api/rest_management_api_server/operations/edge_router"
 	"github.com/openziti/edge-api/rest_management_api_server/operations/edge_router_policy"
 	"github.com/openziti/edge-api/rest_management_api_server/operations/enrollment"
@@ -227,6 +228,14 @@ func configureAPI(api *operations.ZitiEdgeManagementAPI) http.Handler {
 			_ = principal
 
 			return middleware.NotImplemented("operation database.CreateDatabaseSnapshot has not yet been implemented")
+		})
+	}
+	if api.E2eeModeCreateE2eeModeHandler == nil {
+		api.E2eeModeCreateE2eeModeHandler = e2ee_mode.CreateE2eeModeHandlerFunc(func(params e2ee_mode.CreateE2eeModeParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation e2ee_mode.CreateE2eeMode has not yet been implemented")
 		})
 	}
 	if api.EdgeRouterCreateEdgeRouterHandler == nil {
@@ -411,6 +420,14 @@ func configureAPI(api *operations.ZitiEdgeManagementAPI) http.Handler {
 			_ = principal
 
 			return middleware.NotImplemented("operation settings.DeleteControllerSetting has not yet been implemented")
+		})
+	}
+	if api.E2eeModeDeleteE2eeModeHandler == nil {
+		api.E2eeModeDeleteE2eeModeHandler = e2ee_mode.DeleteE2eeModeHandlerFunc(func(params e2ee_mode.DeleteE2eeModeParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation e2ee_mode.DeleteE2eeMode has not yet been implemented")
 		})
 	}
 	if api.EdgeRouterDeleteEdgeRouterHandler == nil {
@@ -603,6 +620,14 @@ func configureAPI(api *operations.ZitiEdgeManagementAPI) http.Handler {
 			_ = principal
 
 			return middleware.NotImplemented("operation current_api_session.DetailCurrentIdentityAuthenticator has not yet been implemented")
+		})
+	}
+	if api.E2eeModeDetailE2eeModeHandler == nil {
+		api.E2eeModeDetailE2eeModeHandler = e2ee_mode.DetailE2eeModeHandlerFunc(func(params e2ee_mode.DetailE2eeModeParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation e2ee_mode.DetailE2eeMode has not yet been implemented")
 		})
 	}
 	if api.EdgeRouterDetailEdgeRouterHandler == nil {
@@ -993,6 +1018,14 @@ func configureAPI(api *operations.ZitiEdgeManagementAPI) http.Handler {
 			_ = principal
 
 			return middleware.NotImplemented("operation current_api_session.ListCurrentIdentityAuthenticators has not yet been implemented")
+		})
+	}
+	if api.E2eeModeListE2eeModesHandler == nil {
+		api.E2eeModeListE2eeModesHandler = e2ee_mode.ListE2eeModesHandlerFunc(func(params e2ee_mode.ListE2eeModesParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation e2ee_mode.ListE2eeModes has not yet been implemented")
 		})
 	}
 	if api.EdgeRouterListEdgeRouterEdgeRouterPoliciesHandler == nil {
@@ -1485,6 +1518,14 @@ func configureAPI(api *operations.ZitiEdgeManagementAPI) http.Handler {
 			return middleware.NotImplemented("operation current_api_session.PatchCurrentIdentityAuthenticator has not yet been implemented")
 		})
 	}
+	if api.E2eeModePatchE2eeModeHandler == nil {
+		api.E2eeModePatchE2eeModeHandler = e2ee_mode.PatchE2eeModeHandlerFunc(func(params e2ee_mode.PatchE2eeModeParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation e2ee_mode.PatchE2eeMode has not yet been implemented")
+		})
+	}
 	if api.EdgeRouterPatchEdgeRouterHandler == nil {
 		api.EdgeRouterPatchEdgeRouterHandler = edge_router.PatchEdgeRouterHandlerFunc(func(params edge_router.PatchEdgeRouterParams, principal any) middleware.Responder {
 			_ = params
@@ -1675,6 +1716,14 @@ func configureAPI(api *operations.ZitiEdgeManagementAPI) http.Handler {
 			_ = principal
 
 			return middleware.NotImplemented("operation current_api_session.UpdateCurrentIdentityAuthenticator has not yet been implemented")
+		})
+	}
+	if api.E2eeModeUpdateE2eeModeHandler == nil {
+		api.E2eeModeUpdateE2eeModeHandler = e2ee_mode.UpdateE2eeModeHandlerFunc(func(params e2ee_mode.UpdateE2eeModeParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation e2ee_mode.UpdateE2eeMode has not yet been implemented")
 		})
 	}
 	if api.EdgeRouterUpdateEdgeRouterHandler == nil {

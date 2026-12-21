@@ -44,6 +44,7 @@ import (
 	"github.com/openziti/edge-api/rest_management_api_client/current_api_session"
 	"github.com/openziti/edge-api/rest_management_api_client/current_identity"
 	"github.com/openziti/edge-api/rest_management_api_client/database"
+	"github.com/openziti/edge-api/rest_management_api_client/e2ee_mode"
 	"github.com/openziti/edge-api/rest_management_api_client/edge_router"
 	"github.com/openziti/edge-api/rest_management_api_client/edge_router_policy"
 	"github.com/openziti/edge-api/rest_management_api_client/enrollment"
@@ -116,6 +117,7 @@ func New(transport runtime.ClientTransport, formats strfmt.Registry) *ZitiEdgeMa
 	cli.CurrentAPISession = current_api_session.New(transport, formats)
 	cli.CurrentIdentity = current_identity.New(transport, formats)
 	cli.Database = database.New(transport, formats)
+	cli.E2eeMode = e2ee_mode.New(transport, formats)
 	cli.EdgeRouter = edge_router.New(transport, formats)
 	cli.EdgeRouterPolicy = edge_router_policy.New(transport, formats)
 	cli.Enrollment = enrollment.New(transport, formats)
@@ -198,6 +200,8 @@ type ZitiEdgeManagement struct {
 
 	Database database.ClientService
 
+	E2eeMode e2ee_mode.ClientService
+
 	EdgeRouter edge_router.ClientService
 
 	EdgeRouterPolicy edge_router_policy.ClientService
@@ -250,6 +254,7 @@ func (c *ZitiEdgeManagement) SetTransport(transport runtime.ClientTransport) {
 	c.CurrentAPISession.SetTransport(transport)
 	c.CurrentIdentity.SetTransport(transport)
 	c.Database.SetTransport(transport)
+	c.E2eeMode.SetTransport(transport)
 	c.EdgeRouter.SetTransport(transport)
 	c.EdgeRouterPolicy.SetTransport(transport)
 	c.Enrollment.SetTransport(transport)

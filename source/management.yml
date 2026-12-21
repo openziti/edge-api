@@ -280,6 +280,11 @@ paths:
   '/controller-settings/{id}/effective':
     $ref: 'management/controller-settings.yml#/paths/controller-setting-id-effective'
 
+  '/e2ee-modes':
+    $ref: 'management/e2ee-modes.yml#/paths/e2ee-modes'
+  '/e2ee-modes/{id}':
+    $ref: 'management/e2ee-modes.yml#/paths/e2ee-modes-id'
+
   '/network-settings':
     $ref: 'management/network-settings.yml#/paths/network-settings'
   '/network-settings/{path}':

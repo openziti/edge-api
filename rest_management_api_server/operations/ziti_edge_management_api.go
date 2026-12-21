@@ -54,6 +54,7 @@ import (
 	"github.com/openziti/edge-api/rest_management_api_server/operations/current_api_session"
 	"github.com/openziti/edge-api/rest_management_api_server/operations/current_identity"
 	"github.com/openziti/edge-api/rest_management_api_server/operations/database"
+	"github.com/openziti/edge-api/rest_management_api_server/operations/e2ee_mode"
 	"github.com/openziti/edge-api/rest_management_api_server/operations/edge_router"
 	"github.com/openziti/edge-api/rest_management_api_server/operations/edge_router_policy"
 	"github.com/openziti/edge-api/rest_management_api_server/operations/enrollment"
@@ -197,6 +198,13 @@ func NewZitiEdgeManagementAPI(spec *loads.Document) *ZitiEdgeManagementAPI {
 			_ = principal
 
 			return middleware.NotImplemented("operation database.CreateDatabaseSnapshot has not yet been implemented")
+		}),
+
+		E2eeModeCreateE2eeModeHandler: e2ee_mode.CreateE2eeModeHandlerFunc(func(params e2ee_mode.CreateE2eeModeParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation e2ee_mode.CreateE2eeMode has not yet been implemented")
 		}),
 
 		EdgeRouterCreateEdgeRouterHandler: edge_router.CreateEdgeRouterHandlerFunc(func(params edge_router.CreateEdgeRouterParams, principal any) middleware.Responder {
@@ -358,6 +366,13 @@ func NewZitiEdgeManagementAPI(spec *loads.Document) *ZitiEdgeManagementAPI {
 			_ = principal
 
 			return middleware.NotImplemented("operation settings.DeleteControllerSetting has not yet been implemented")
+		}),
+
+		E2eeModeDeleteE2eeModeHandler: e2ee_mode.DeleteE2eeModeHandlerFunc(func(params e2ee_mode.DeleteE2eeModeParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation e2ee_mode.DeleteE2eeMode has not yet been implemented")
 		}),
 
 		EdgeRouterDeleteEdgeRouterHandler: edge_router.DeleteEdgeRouterHandlerFunc(func(params edge_router.DeleteEdgeRouterParams, principal any) middleware.Responder {
@@ -526,6 +541,13 @@ func NewZitiEdgeManagementAPI(spec *loads.Document) *ZitiEdgeManagementAPI {
 			_ = principal
 
 			return middleware.NotImplemented("operation current_api_session.DetailCurrentIdentityAuthenticator has not yet been implemented")
+		}),
+
+		E2eeModeDetailE2eeModeHandler: e2ee_mode.DetailE2eeModeHandlerFunc(func(params e2ee_mode.DetailE2eeModeParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation e2ee_mode.DetailE2eeMode has not yet been implemented")
 		}),
 
 		EdgeRouterDetailEdgeRouterHandler: edge_router.DetailEdgeRouterHandlerFunc(func(params edge_router.DetailEdgeRouterParams, principal any) middleware.Responder {
@@ -867,6 +889,13 @@ func NewZitiEdgeManagementAPI(spec *loads.Document) *ZitiEdgeManagementAPI {
 			_ = principal
 
 			return middleware.NotImplemented("operation current_api_session.ListCurrentIdentityAuthenticators has not yet been implemented")
+		}),
+
+		E2eeModeListE2eeModesHandler: e2ee_mode.ListE2eeModesHandlerFunc(func(params e2ee_mode.ListE2eeModesParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation e2ee_mode.ListE2eeModes has not yet been implemented")
 		}),
 
 		EdgeRouterListEdgeRouterEdgeRouterPoliciesHandler: edge_router.ListEdgeRouterEdgeRouterPoliciesHandlerFunc(func(params edge_router.ListEdgeRouterEdgeRouterPoliciesParams, principal any) middleware.Responder {
@@ -1297,6 +1326,13 @@ func NewZitiEdgeManagementAPI(spec *loads.Document) *ZitiEdgeManagementAPI {
 			return middleware.NotImplemented("operation current_api_session.PatchCurrentIdentityAuthenticator has not yet been implemented")
 		}),
 
+		E2eeModePatchE2eeModeHandler: e2ee_mode.PatchE2eeModeHandlerFunc(func(params e2ee_mode.PatchE2eeModeParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation e2ee_mode.PatchE2eeMode has not yet been implemented")
+		}),
+
 		EdgeRouterPatchEdgeRouterHandler: edge_router.PatchEdgeRouterHandlerFunc(func(params edge_router.PatchEdgeRouterParams, principal any) middleware.Responder {
 			_ = params
 			_ = principal
@@ -1463,6 +1499,13 @@ func NewZitiEdgeManagementAPI(spec *loads.Document) *ZitiEdgeManagementAPI {
 			_ = principal
 
 			return middleware.NotImplemented("operation current_api_session.UpdateCurrentIdentityAuthenticator has not yet been implemented")
+		}),
+
+		E2eeModeUpdateE2eeModeHandler: e2ee_mode.UpdateE2eeModeHandlerFunc(func(params e2ee_mode.UpdateE2eeModeParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation e2ee_mode.UpdateE2eeMode has not yet been implemented")
 		}),
 
 		EdgeRouterUpdateEdgeRouterHandler: edge_router.UpdateEdgeRouterHandlerFunc(func(params edge_router.UpdateEdgeRouterParams, principal any) middleware.Responder {
@@ -1670,6 +1713,8 @@ type ZitiEdgeManagementAPI struct {
 	SettingsCreateControllerSettingHandler settings.CreateControllerSettingHandler
 	// DatabaseCreateDatabaseSnapshotHandler sets the operation handler for the create database snapshot operation
 	DatabaseCreateDatabaseSnapshotHandler database.CreateDatabaseSnapshotHandler
+	// E2eeModeCreateE2eeModeHandler sets the operation handler for the create e2ee mode operation
+	E2eeModeCreateE2eeModeHandler e2ee_mode.CreateE2eeModeHandler
 	// EdgeRouterCreateEdgeRouterHandler sets the operation handler for the create edge router operation
 	EdgeRouterCreateEdgeRouterHandler edge_router.CreateEdgeRouterHandler
 	// EdgeRouterPolicyCreateEdgeRouterPolicyHandler sets the operation handler for the create edge router policy operation
@@ -1716,6 +1761,8 @@ type ZitiEdgeManagementAPI struct {
 	ConfigDeleteConfigTypeHandler config.DeleteConfigTypeHandler
 	// SettingsDeleteControllerSettingHandler sets the operation handler for the delete controller setting operation
 	SettingsDeleteControllerSettingHandler settings.DeleteControllerSettingHandler
+	// E2eeModeDeleteE2eeModeHandler sets the operation handler for the delete e2ee mode operation
+	E2eeModeDeleteE2eeModeHandler e2ee_mode.DeleteE2eeModeHandler
 	// EdgeRouterDeleteEdgeRouterHandler sets the operation handler for the delete edge router operation
 	EdgeRouterDeleteEdgeRouterHandler edge_router.DeleteEdgeRouterHandler
 	// EdgeRouterPolicyDeleteEdgeRouterPolicyHandler sets the operation handler for the delete edge router policy operation
@@ -1764,6 +1811,8 @@ type ZitiEdgeManagementAPI struct {
 	SettingsDetailControllerSettingEffectiveHandler settings.DetailControllerSettingEffectiveHandler
 	// CurrentAPISessionDetailCurrentIdentityAuthenticatorHandler sets the operation handler for the detail current identity authenticator operation
 	CurrentAPISessionDetailCurrentIdentityAuthenticatorHandler current_api_session.DetailCurrentIdentityAuthenticatorHandler
+	// E2eeModeDetailE2eeModeHandler sets the operation handler for the detail e2ee mode operation
+	E2eeModeDetailE2eeModeHandler e2ee_mode.DetailE2eeModeHandler
 	// EdgeRouterDetailEdgeRouterHandler sets the operation handler for the detail edge router operation
 	EdgeRouterDetailEdgeRouterHandler edge_router.DetailEdgeRouterHandler
 	// EdgeRouterPolicyDetailEdgeRouterPolicyHandler sets the operation handler for the detail edge router policy operation
@@ -1862,6 +1911,8 @@ type ZitiEdgeManagementAPI struct {
 	ControllersListControllersHandler controllers.ListControllersHandler
 	// CurrentAPISessionListCurrentIdentityAuthenticatorsHandler sets the operation handler for the list current identity authenticators operation
 	CurrentAPISessionListCurrentIdentityAuthenticatorsHandler current_api_session.ListCurrentIdentityAuthenticatorsHandler
+	// E2eeModeListE2eeModesHandler sets the operation handler for the list e2ee modes operation
+	E2eeModeListE2eeModesHandler e2ee_mode.ListE2eeModesHandler
 	// EdgeRouterListEdgeRouterEdgeRouterPoliciesHandler sets the operation handler for the list edge router edge router policies operation
 	EdgeRouterListEdgeRouterEdgeRouterPoliciesHandler edge_router.ListEdgeRouterEdgeRouterPoliciesHandler
 	// EdgeRouterListEdgeRouterIdentitiesHandler sets the operation handler for the list edge router identities operation
@@ -1986,6 +2037,8 @@ type ZitiEdgeManagementAPI struct {
 	SettingsPatchControllerSettingHandler settings.PatchControllerSettingHandler
 	// CurrentAPISessionPatchCurrentIdentityAuthenticatorHandler sets the operation handler for the patch current identity authenticator operation
 	CurrentAPISessionPatchCurrentIdentityAuthenticatorHandler current_api_session.PatchCurrentIdentityAuthenticatorHandler
+	// E2eeModePatchE2eeModeHandler sets the operation handler for the patch e2ee mode operation
+	E2eeModePatchE2eeModeHandler e2ee_mode.PatchE2eeModeHandler
 	// EdgeRouterPatchEdgeRouterHandler sets the operation handler for the patch edge router operation
 	EdgeRouterPatchEdgeRouterHandler edge_router.PatchEdgeRouterHandler
 	// EdgeRouterPolicyPatchEdgeRouterPolicyHandler sets the operation handler for the patch edge router policy operation
@@ -2034,6 +2087,8 @@ type ZitiEdgeManagementAPI struct {
 	SettingsUpdateControllerSettingHandler settings.UpdateControllerSettingHandler
 	// CurrentAPISessionUpdateCurrentIdentityAuthenticatorHandler sets the operation handler for the update current identity authenticator operation
 	CurrentAPISessionUpdateCurrentIdentityAuthenticatorHandler current_api_session.UpdateCurrentIdentityAuthenticatorHandler
+	// E2eeModeUpdateE2eeModeHandler sets the operation handler for the update e2ee mode operation
+	E2eeModeUpdateE2eeModeHandler e2ee_mode.UpdateE2eeModeHandler
 	// EdgeRouterUpdateEdgeRouterHandler sets the operation handler for the update edge router operation
 	EdgeRouterUpdateEdgeRouterHandler edge_router.UpdateEdgeRouterHandler
 	// EdgeRouterPolicyUpdateEdgeRouterPolicyHandler sets the operation handler for the update edge router policy operation
@@ -2199,6 +2254,9 @@ func (o *ZitiEdgeManagementAPI) Validate() error {
 	if o.DatabaseCreateDatabaseSnapshotHandler == nil {
 		unregistered = append(unregistered, "database.CreateDatabaseSnapshotHandler")
 	}
+	if o.E2eeModeCreateE2eeModeHandler == nil {
+		unregistered = append(unregistered, "e2ee_mode.CreateE2eeModeHandler")
+	}
 	if o.EdgeRouterCreateEdgeRouterHandler == nil {
 		unregistered = append(unregistered, "edge_router.CreateEdgeRouterHandler")
 	}
@@ -2267,6 +2325,9 @@ func (o *ZitiEdgeManagementAPI) Validate() error {
 	}
 	if o.SettingsDeleteControllerSettingHandler == nil {
 		unregistered = append(unregistered, "settings.DeleteControllerSettingHandler")
+	}
+	if o.E2eeModeDeleteE2eeModeHandler == nil {
+		unregistered = append(unregistered, "e2ee_mode.DeleteE2eeModeHandler")
 	}
 	if o.EdgeRouterDeleteEdgeRouterHandler == nil {
 		unregistered = append(unregistered, "edge_router.DeleteEdgeRouterHandler")
@@ -2339,6 +2400,9 @@ func (o *ZitiEdgeManagementAPI) Validate() error {
 	}
 	if o.CurrentAPISessionDetailCurrentIdentityAuthenticatorHandler == nil {
 		unregistered = append(unregistered, "current_api_session.DetailCurrentIdentityAuthenticatorHandler")
+	}
+	if o.E2eeModeDetailE2eeModeHandler == nil {
+		unregistered = append(unregistered, "e2ee_mode.DetailE2eeModeHandler")
 	}
 	if o.EdgeRouterDetailEdgeRouterHandler == nil {
 		unregistered = append(unregistered, "edge_router.DetailEdgeRouterHandler")
@@ -2486,6 +2550,9 @@ func (o *ZitiEdgeManagementAPI) Validate() error {
 	}
 	if o.CurrentAPISessionListCurrentIdentityAuthenticatorsHandler == nil {
 		unregistered = append(unregistered, "current_api_session.ListCurrentIdentityAuthenticatorsHandler")
+	}
+	if o.E2eeModeListE2eeModesHandler == nil {
+		unregistered = append(unregistered, "e2ee_mode.ListE2eeModesHandler")
 	}
 	if o.EdgeRouterListEdgeRouterEdgeRouterPoliciesHandler == nil {
 		unregistered = append(unregistered, "edge_router.ListEdgeRouterEdgeRouterPoliciesHandler")
@@ -2673,6 +2740,9 @@ func (o *ZitiEdgeManagementAPI) Validate() error {
 	if o.CurrentAPISessionPatchCurrentIdentityAuthenticatorHandler == nil {
 		unregistered = append(unregistered, "current_api_session.PatchCurrentIdentityAuthenticatorHandler")
 	}
+	if o.E2eeModePatchE2eeModeHandler == nil {
+		unregistered = append(unregistered, "e2ee_mode.PatchE2eeModeHandler")
+	}
 	if o.EdgeRouterPatchEdgeRouterHandler == nil {
 		unregistered = append(unregistered, "edge_router.PatchEdgeRouterHandler")
 	}
@@ -2744,6 +2814,9 @@ func (o *ZitiEdgeManagementAPI) Validate() error {
 	}
 	if o.CurrentAPISessionUpdateCurrentIdentityAuthenticatorHandler == nil {
 		unregistered = append(unregistered, "current_api_session.UpdateCurrentIdentityAuthenticatorHandler")
+	}
+	if o.E2eeModeUpdateE2eeModeHandler == nil {
+		unregistered = append(unregistered, "e2ee_mode.UpdateE2eeModeHandler")
 	}
 	if o.EdgeRouterUpdateEdgeRouterHandler == nil {
 		unregistered = append(unregistered, "edge_router.UpdateEdgeRouterHandler")
@@ -2956,6 +3029,10 @@ func (o *ZitiEdgeManagementAPI) initHandlerCache() {
 	if o.handlers["POST"] == nil {
 		o.handlers["POST"] = make(map[string]http.Handler)
 	}
+	o.handlers["POST"]["/e2ee-modes"] = e2ee_mode.NewCreateE2eeMode(o.context, o.E2eeModeCreateE2eeModeHandler)
+	if o.handlers["POST"] == nil {
+		o.handlers["POST"] = make(map[string]http.Handler)
+	}
 	o.handlers["POST"]["/edge-routers"] = edge_router.NewCreateEdgeRouter(o.context, o.EdgeRouterCreateEdgeRouterHandler)
 	if o.handlers["POST"] == nil {
 		o.handlers["POST"] = make(map[string]http.Handler)
@@ -3045,6 +3122,10 @@ func (o *ZitiEdgeManagementAPI) initHandlerCache() {
 		o.handlers["DELETE"] = make(map[string]http.Handler)
 	}
 	o.handlers["DELETE"]["/controller-settings/{id}/effective"] = settings.NewDeleteControllerSetting(o.context, o.SettingsDeleteControllerSettingHandler)
+	if o.handlers["DELETE"] == nil {
+		o.handlers["DELETE"] = make(map[string]http.Handler)
+	}
+	o.handlers["DELETE"]["/e2ee-modes/{id}"] = e2ee_mode.NewDeleteE2eeMode(o.context, o.E2eeModeDeleteE2eeModeHandler)
 	if o.handlers["DELETE"] == nil {
 		o.handlers["DELETE"] = make(map[string]http.Handler)
 	}
@@ -3141,6 +3222,10 @@ func (o *ZitiEdgeManagementAPI) initHandlerCache() {
 		o.handlers["GET"] = make(map[string]http.Handler)
 	}
 	o.handlers["GET"]["/current-identity/authenticators/{id}"] = current_api_session.NewDetailCurrentIdentityAuthenticator(o.context, o.CurrentAPISessionDetailCurrentIdentityAuthenticatorHandler)
+	if o.handlers["GET"] == nil {
+		o.handlers["GET"] = make(map[string]http.Handler)
+	}
+	o.handlers["GET"]["/e2ee-modes/{id}"] = e2ee_mode.NewDetailE2eeMode(o.context, o.E2eeModeDetailE2eeModeHandler)
 	if o.handlers["GET"] == nil {
 		o.handlers["GET"] = make(map[string]http.Handler)
 	}
@@ -3337,6 +3422,10 @@ func (o *ZitiEdgeManagementAPI) initHandlerCache() {
 		o.handlers["GET"] = make(map[string]http.Handler)
 	}
 	o.handlers["GET"]["/current-identity/authenticators"] = current_api_session.NewListCurrentIdentityAuthenticators(o.context, o.CurrentAPISessionListCurrentIdentityAuthenticatorsHandler)
+	if o.handlers["GET"] == nil {
+		o.handlers["GET"] = make(map[string]http.Handler)
+	}
+	o.handlers["GET"]["/e2ee-modes"] = e2ee_mode.NewListE2eeModes(o.context, o.E2eeModeListE2eeModesHandler)
 	if o.handlers["GET"] == nil {
 		o.handlers["GET"] = make(map[string]http.Handler)
 	}
@@ -3588,6 +3677,10 @@ func (o *ZitiEdgeManagementAPI) initHandlerCache() {
 	if o.handlers["PATCH"] == nil {
 		o.handlers["PATCH"] = make(map[string]http.Handler)
 	}
+	o.handlers["PATCH"]["/e2ee-modes/{id}"] = e2ee_mode.NewPatchE2eeMode(o.context, o.E2eeModePatchE2eeModeHandler)
+	if o.handlers["PATCH"] == nil {
+		o.handlers["PATCH"] = make(map[string]http.Handler)
+	}
 	o.handlers["PATCH"]["/edge-routers/{id}"] = edge_router.NewPatchEdgeRouter(o.context, o.EdgeRouterPatchEdgeRouterHandler)
 	if o.handlers["PATCH"] == nil {
 		o.handlers["PATCH"] = make(map[string]http.Handler)
@@ -3681,6 +3774,10 @@ func (o *ZitiEdgeManagementAPI) initHandlerCache() {
 		o.handlers["PUT"] = make(map[string]http.Handler)
 	}
 	o.handlers["PUT"]["/current-identity/authenticators/{id}"] = current_api_session.NewUpdateCurrentIdentityAuthenticator(o.context, o.CurrentAPISessionUpdateCurrentIdentityAuthenticatorHandler)
+	if o.handlers["PUT"] == nil {
+		o.handlers["PUT"] = make(map[string]http.Handler)
+	}
+	o.handlers["PUT"]["/e2ee-modes/{id}"] = e2ee_mode.NewUpdateE2eeMode(o.context, o.E2eeModeUpdateE2eeModeHandler)
 	if o.handlers["PUT"] == nil {
 		o.handlers["PUT"] = make(map[string]http.Handler)
 	}
