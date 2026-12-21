@@ -52,6 +52,7 @@ import (
 	"github.com/openziti/edge-api/rest_management_api_server/operations/external_jwt_signer"
 	"github.com/openziti/edge-api/rest_management_api_server/operations/identity"
 	"github.com/openziti/edge-api/rest_management_api_server/operations/informational"
+	"github.com/openziti/edge-api/rest_management_api_server/operations/network_setting"
 	"github.com/openziti/edge-api/rest_management_api_server/operations/posture_checks"
 	"github.com/openziti/edge-api/rest_management_api_server/operations/revocation"
 	"github.com/openziti/edge-api/rest_management_api_server/operations/role_attributes"
@@ -460,6 +461,14 @@ func configureAPI(api *operations.ZitiEdgeManagementAPI) http.Handler {
 			return middleware.NotImplemented("operation current_identity.DeleteMfa has not yet been implemented")
 		})
 	}
+	if api.NetworkSettingDeleteNetworkSettingHandler == nil {
+		api.NetworkSettingDeleteNetworkSettingHandler = network_setting.DeleteNetworkSettingHandlerFunc(func(params network_setting.DeleteNetworkSettingParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation network_setting.DeleteNetworkSetting has not yet been implemented")
+		})
+	}
 	if api.PostureChecksDeletePostureCheckHandler == nil {
 		api.PostureChecksDeletePostureCheckHandler = posture_checks.DeletePostureCheckHandlerFunc(func(params posture_checks.DeletePostureCheckParams, principal any) middleware.Responder {
 			_ = params
@@ -666,6 +675,14 @@ func configureAPI(api *operations.ZitiEdgeManagementAPI) http.Handler {
 			_ = principal
 
 			return middleware.NotImplemented("operation current_identity.DetailMfaRecoveryCodes has not yet been implemented")
+		})
+	}
+	if api.NetworkSettingDetailNetworkSettingHandler == nil {
+		api.NetworkSettingDetailNetworkSettingHandler = network_setting.DetailNetworkSettingHandlerFunc(func(params network_setting.DetailNetworkSettingParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation network_setting.DetailNetworkSetting has not yet been implemented")
 		})
 	}
 	if api.PostureChecksDetailPostureCheckHandler == nil {
@@ -1168,6 +1185,14 @@ func configureAPI(api *operations.ZitiEdgeManagementAPI) http.Handler {
 			return middleware.NotImplemented("operation enrollment.ListNetworkJWTs has not yet been implemented")
 		})
 	}
+	if api.NetworkSettingListNetworkSettingsHandler == nil {
+		api.NetworkSettingListNetworkSettingsHandler = network_setting.ListNetworkSettingsHandlerFunc(func(params network_setting.ListNetworkSettingsParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation network_setting.ListNetworkSettings has not yet been implemented")
+		})
+	}
 	if api.RoleAttributesListPostureCheckRoleAttributeUsageHandler == nil {
 		api.RoleAttributesListPostureCheckRoleAttributeUsageHandler = role_attributes.ListPostureCheckRoleAttributeUsageHandlerFunc(func(params role_attributes.ListPostureCheckRoleAttributeUsageParams, principal any) middleware.Responder {
 			_ = params
@@ -1492,6 +1517,14 @@ func configureAPI(api *operations.ZitiEdgeManagementAPI) http.Handler {
 			return middleware.NotImplemented("operation identity.PatchIdentity has not yet been implemented")
 		})
 	}
+	if api.NetworkSettingPatchNetworkSettingsHandler == nil {
+		api.NetworkSettingPatchNetworkSettingsHandler = network_setting.PatchNetworkSettingsHandlerFunc(func(params network_setting.PatchNetworkSettingsParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation network_setting.PatchNetworkSettings has not yet been implemented")
+		})
+	}
 	if api.PostureChecksPatchPostureCheckHandler == nil {
 		api.PostureChecksPatchPostureCheckHandler = posture_checks.PatchPostureCheckHandlerFunc(func(params posture_checks.PatchPostureCheckParams, principal any) middleware.Responder {
 			_ = params
@@ -1682,6 +1715,14 @@ func configureAPI(api *operations.ZitiEdgeManagementAPI) http.Handler {
 			_ = principal
 
 			return middleware.NotImplemented("operation identity.UpdateIdentityTracing has not yet been implemented")
+		})
+	}
+	if api.NetworkSettingUpdateNetworkSettingHandler == nil {
+		api.NetworkSettingUpdateNetworkSettingHandler = network_setting.UpdateNetworkSettingHandlerFunc(func(params network_setting.UpdateNetworkSettingParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation network_setting.UpdateNetworkSetting has not yet been implemented")
 		})
 	}
 	if api.PostureChecksUpdatePostureCheckHandler == nil {

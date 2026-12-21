@@ -64,7 +64,7 @@ func init() {
       "name": "Apache 2.0",
       "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
     },
-    "version": "0.37.0"
+    "version": "0.38.0"
   },
   "host": "demo.ziti.dev",
   "basePath": "/edge/client/v1",
@@ -10884,6 +10884,11 @@ func init() {
             "type": "string"
           }
         },
+        "networkSettings": {
+          "description": "Network Setting values keyed by Network Setting path. Only Network Settings published to the version endpoint appear. A caller that is not authenticated receives only the Network Settings published to anonymous callers. The JSON type of a value follows the type of its Network Setting. A list is an array. A duration is a string such as 30m0s.\n",
+          "type": "object",
+          "additionalProperties": {}
+        },
         "revision": {
           "type": "string",
           "example": "ea556fc18740"
@@ -10940,7 +10945,7 @@ func init() {
       "name": "Apache 2.0",
       "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
     },
-    "version": "0.37.0"
+    "version": "0.38.0"
   },
   "host": "demo.ziti.dev",
   "basePath": "/edge/client/v1",
@@ -21845,6 +21850,11 @@ func init() {
           "items": {
             "type": "string"
           }
+        },
+        "networkSettings": {
+          "description": "Network Setting values keyed by Network Setting path. Only Network Settings published to the version endpoint appear. A caller that is not authenticated receives only the Network Settings published to anonymous callers. The JSON type of a value follows the type of its Network Setting. A list is an array. A duration is a string such as 30m0s.\n",
+          "type": "object",
+          "additionalProperties": {}
         },
         "revision": {
           "type": "string",
