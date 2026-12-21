@@ -50,6 +50,7 @@ import (
 	"github.com/openziti/edge-api/rest_management_api_client/external_jwt_signer"
 	"github.com/openziti/edge-api/rest_management_api_client/identity"
 	"github.com/openziti/edge-api/rest_management_api_client/informational"
+	"github.com/openziti/edge-api/rest_management_api_client/network_setting"
 	"github.com/openziti/edge-api/rest_management_api_client/posture_checks"
 	"github.com/openziti/edge-api/rest_management_api_client/revocation"
 	"github.com/openziti/edge-api/rest_management_api_client/role_attributes"
@@ -121,6 +122,7 @@ func New(transport runtime.ClientTransport, formats strfmt.Registry) *ZitiEdgeMa
 	cli.ExternalJWTSigner = external_jwt_signer.New(transport, formats)
 	cli.Identity = identity.New(transport, formats)
 	cli.Informational = informational.New(transport, formats)
+	cli.NetworkSetting = network_setting.New(transport, formats)
 	cli.PostureChecks = posture_checks.New(transport, formats)
 	cli.Revocation = revocation.New(transport, formats)
 	cli.RoleAttributes = role_attributes.New(transport, formats)
@@ -208,6 +210,8 @@ type ZitiEdgeManagement struct {
 
 	Informational informational.ClientService
 
+	NetworkSetting network_setting.ClientService
+
 	PostureChecks posture_checks.ClientService
 
 	Revocation revocation.ClientService
@@ -252,6 +256,7 @@ func (c *ZitiEdgeManagement) SetTransport(transport runtime.ClientTransport) {
 	c.ExternalJWTSigner.SetTransport(transport)
 	c.Identity.SetTransport(transport)
 	c.Informational.SetTransport(transport)
+	c.NetworkSetting.SetTransport(transport)
 	c.PostureChecks.SetTransport(transport)
 	c.Revocation.SetTransport(transport)
 	c.RoleAttributes.SetTransport(transport)

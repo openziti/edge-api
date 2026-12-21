@@ -60,6 +60,7 @@ import (
 	"github.com/openziti/edge-api/rest_management_api_server/operations/external_jwt_signer"
 	"github.com/openziti/edge-api/rest_management_api_server/operations/identity"
 	"github.com/openziti/edge-api/rest_management_api_server/operations/informational"
+	"github.com/openziti/edge-api/rest_management_api_server/operations/network_setting"
 	"github.com/openziti/edge-api/rest_management_api_server/operations/posture_checks"
 	"github.com/openziti/edge-api/rest_management_api_server/operations/revocation"
 	"github.com/openziti/edge-api/rest_management_api_server/operations/role_attributes"
@@ -401,6 +402,13 @@ func NewZitiEdgeManagementAPI(spec *loads.Document) *ZitiEdgeManagementAPI {
 			return middleware.NotImplemented("operation current_identity.DeleteMfa has not yet been implemented")
 		}),
 
+		NetworkSettingDeleteNetworkSettingHandler: network_setting.DeleteNetworkSettingHandlerFunc(func(params network_setting.DeleteNetworkSettingParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation network_setting.DeleteNetworkSetting has not yet been implemented")
+		}),
+
 		PostureChecksDeletePostureCheckHandler: posture_checks.DeletePostureCheckHandlerFunc(func(params posture_checks.DeletePostureCheckParams, principal any) middleware.Responder {
 			_ = params
 			_ = principal
@@ -581,6 +589,13 @@ func NewZitiEdgeManagementAPI(spec *loads.Document) *ZitiEdgeManagementAPI {
 			_ = principal
 
 			return middleware.NotImplemented("operation current_identity.DetailMfaRecoveryCodes has not yet been implemented")
+		}),
+
+		NetworkSettingDetailNetworkSettingHandler: network_setting.DetailNetworkSettingHandlerFunc(func(params network_setting.DetailNetworkSettingParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation network_setting.DetailNetworkSetting has not yet been implemented")
 		}),
 
 		PostureChecksDetailPostureCheckHandler: posture_checks.DetailPostureCheckHandlerFunc(func(params posture_checks.DetailPostureCheckParams, principal any) middleware.Responder {
@@ -1020,6 +1035,13 @@ func NewZitiEdgeManagementAPI(spec *loads.Document) *ZitiEdgeManagementAPI {
 			return middleware.NotImplemented("operation enrollment.ListNetworkJWTs has not yet been implemented")
 		}),
 
+		NetworkSettingListNetworkSettingsHandler: network_setting.ListNetworkSettingsHandlerFunc(func(params network_setting.ListNetworkSettingsParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation network_setting.ListNetworkSettings has not yet been implemented")
+		}),
+
 		RoleAttributesListPostureCheckRoleAttributeUsageHandler: role_attributes.ListPostureCheckRoleAttributeUsageHandlerFunc(func(params role_attributes.ListPostureCheckRoleAttributeUsageParams, principal any) middleware.Responder {
 			_ = params
 			_ = principal
@@ -1303,6 +1325,13 @@ func NewZitiEdgeManagementAPI(spec *loads.Document) *ZitiEdgeManagementAPI {
 			return middleware.NotImplemented("operation identity.PatchIdentity has not yet been implemented")
 		}),
 
+		NetworkSettingPatchNetworkSettingsHandler: network_setting.PatchNetworkSettingsHandlerFunc(func(params network_setting.PatchNetworkSettingsParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation network_setting.PatchNetworkSettings has not yet been implemented")
+		}),
+
 		PostureChecksPatchPostureCheckHandler: posture_checks.PatchPostureCheckHandlerFunc(func(params posture_checks.PatchPostureCheckParams, principal any) middleware.Responder {
 			_ = params
 			_ = principal
@@ -1469,6 +1498,13 @@ func NewZitiEdgeManagementAPI(spec *loads.Document) *ZitiEdgeManagementAPI {
 			_ = principal
 
 			return middleware.NotImplemented("operation identity.UpdateIdentityTracing has not yet been implemented")
+		}),
+
+		NetworkSettingUpdateNetworkSettingHandler: network_setting.UpdateNetworkSettingHandlerFunc(func(params network_setting.UpdateNetworkSettingParams, principal any) middleware.Responder {
+			_ = params
+			_ = principal
+
+			return middleware.NotImplemented("operation network_setting.UpdateNetworkSetting has not yet been implemented")
 		}),
 
 		PostureChecksUpdatePostureCheckHandler: posture_checks.UpdatePostureCheckHandlerFunc(func(params posture_checks.UpdatePostureCheckParams, principal any) middleware.Responder {
@@ -1692,6 +1728,8 @@ type ZitiEdgeManagementAPI struct {
 	IdentityDeleteIdentityHandler identity.DeleteIdentityHandler
 	// CurrentIdentityDeleteMfaHandler sets the operation handler for the delete mfa operation
 	CurrentIdentityDeleteMfaHandler current_identity.DeleteMfaHandler
+	// NetworkSettingDeleteNetworkSettingHandler sets the operation handler for the delete network setting operation
+	NetworkSettingDeleteNetworkSettingHandler network_setting.DeleteNetworkSettingHandler
 	// PostureChecksDeletePostureCheckHandler sets the operation handler for the delete posture check operation
 	PostureChecksDeletePostureCheckHandler posture_checks.DeletePostureCheckHandler
 	// RouterDeleteRouterHandler sets the operation handler for the delete router operation
@@ -1744,6 +1782,8 @@ type ZitiEdgeManagementAPI struct {
 	CurrentIdentityDetailMfaQrCodeHandler current_identity.DetailMfaQrCodeHandler
 	// CurrentIdentityDetailMfaRecoveryCodesHandler sets the operation handler for the detail mfa recovery codes operation
 	CurrentIdentityDetailMfaRecoveryCodesHandler current_identity.DetailMfaRecoveryCodesHandler
+	// NetworkSettingDetailNetworkSettingHandler sets the operation handler for the detail network setting operation
+	NetworkSettingDetailNetworkSettingHandler network_setting.DetailNetworkSettingHandler
 	// PostureChecksDetailPostureCheckHandler sets the operation handler for the detail posture check operation
 	PostureChecksDetailPostureCheckHandler posture_checks.DetailPostureCheckHandler
 	// PostureChecksDetailPostureCheckTypeHandler sets the operation handler for the detail posture check type operation
@@ -1870,6 +1910,8 @@ type ZitiEdgeManagementAPI struct {
 	IdentityListIdentitysServiceConfigsHandler identity.ListIdentitysServiceConfigsHandler
 	// EnrollmentListNetworkJWTsHandler sets the operation handler for the list network j w ts operation
 	EnrollmentListNetworkJWTsHandler enrollment.ListNetworkJWTsHandler
+	// NetworkSettingListNetworkSettingsHandler sets the operation handler for the list network settings operation
+	NetworkSettingListNetworkSettingsHandler network_setting.ListNetworkSettingsHandler
 	// RoleAttributesListPostureCheckRoleAttributeUsageHandler sets the operation handler for the list posture check role attribute usage operation
 	RoleAttributesListPostureCheckRoleAttributeUsageHandler role_attributes.ListPostureCheckRoleAttributeUsageHandler
 	// RoleAttributesListPostureCheckRoleAttributesHandler sets the operation handler for the list posture check role attributes operation
@@ -1952,6 +1994,8 @@ type ZitiEdgeManagementAPI struct {
 	ExternalJWTSignerPatchExternalJWTSignerHandler external_jwt_signer.PatchExternalJWTSignerHandler
 	// IdentityPatchIdentityHandler sets the operation handler for the patch identity operation
 	IdentityPatchIdentityHandler identity.PatchIdentityHandler
+	// NetworkSettingPatchNetworkSettingsHandler sets the operation handler for the patch network settings operation
+	NetworkSettingPatchNetworkSettingsHandler network_setting.PatchNetworkSettingsHandler
 	// PostureChecksPatchPostureCheckHandler sets the operation handler for the patch posture check operation
 	PostureChecksPatchPostureCheckHandler posture_checks.PatchPostureCheckHandler
 	// RouterPatchRouterHandler sets the operation handler for the patch router operation
@@ -2000,6 +2044,8 @@ type ZitiEdgeManagementAPI struct {
 	IdentityUpdateIdentityHandler identity.UpdateIdentityHandler
 	// IdentityUpdateIdentityTracingHandler sets the operation handler for the update identity tracing operation
 	IdentityUpdateIdentityTracingHandler identity.UpdateIdentityTracingHandler
+	// NetworkSettingUpdateNetworkSettingHandler sets the operation handler for the update network setting operation
+	NetworkSettingUpdateNetworkSettingHandler network_setting.UpdateNetworkSettingHandler
 	// PostureChecksUpdatePostureCheckHandler sets the operation handler for the update posture check operation
 	PostureChecksUpdatePostureCheckHandler posture_checks.UpdatePostureCheckHandler
 	// RouterUpdateRouterHandler sets the operation handler for the update router operation
@@ -2240,6 +2286,9 @@ func (o *ZitiEdgeManagementAPI) Validate() error {
 	if o.CurrentIdentityDeleteMfaHandler == nil {
 		unregistered = append(unregistered, "current_identity.DeleteMfaHandler")
 	}
+	if o.NetworkSettingDeleteNetworkSettingHandler == nil {
+		unregistered = append(unregistered, "network_setting.DeleteNetworkSettingHandler")
+	}
 	if o.PostureChecksDeletePostureCheckHandler == nil {
 		unregistered = append(unregistered, "posture_checks.DeletePostureCheckHandler")
 	}
@@ -2317,6 +2366,9 @@ func (o *ZitiEdgeManagementAPI) Validate() error {
 	}
 	if o.CurrentIdentityDetailMfaRecoveryCodesHandler == nil {
 		unregistered = append(unregistered, "current_identity.DetailMfaRecoveryCodesHandler")
+	}
+	if o.NetworkSettingDetailNetworkSettingHandler == nil {
+		unregistered = append(unregistered, "network_setting.DetailNetworkSettingHandler")
 	}
 	if o.PostureChecksDetailPostureCheckHandler == nil {
 		unregistered = append(unregistered, "posture_checks.DetailPostureCheckHandler")
@@ -2507,6 +2559,9 @@ func (o *ZitiEdgeManagementAPI) Validate() error {
 	if o.EnrollmentListNetworkJWTsHandler == nil {
 		unregistered = append(unregistered, "enrollment.ListNetworkJWTsHandler")
 	}
+	if o.NetworkSettingListNetworkSettingsHandler == nil {
+		unregistered = append(unregistered, "network_setting.ListNetworkSettingsHandler")
+	}
 	if o.RoleAttributesListPostureCheckRoleAttributeUsageHandler == nil {
 		unregistered = append(unregistered, "role_attributes.ListPostureCheckRoleAttributeUsageHandler")
 	}
@@ -2630,6 +2685,9 @@ func (o *ZitiEdgeManagementAPI) Validate() error {
 	if o.IdentityPatchIdentityHandler == nil {
 		unregistered = append(unregistered, "identity.PatchIdentityHandler")
 	}
+	if o.NetworkSettingPatchNetworkSettingsHandler == nil {
+		unregistered = append(unregistered, "network_setting.PatchNetworkSettingsHandler")
+	}
 	if o.PostureChecksPatchPostureCheckHandler == nil {
 		unregistered = append(unregistered, "posture_checks.PatchPostureCheckHandler")
 	}
@@ -2701,6 +2759,9 @@ func (o *ZitiEdgeManagementAPI) Validate() error {
 	}
 	if o.IdentityUpdateIdentityTracingHandler == nil {
 		unregistered = append(unregistered, "identity.UpdateIdentityTracingHandler")
+	}
+	if o.NetworkSettingUpdateNetworkSettingHandler == nil {
+		unregistered = append(unregistered, "network_setting.UpdateNetworkSettingHandler")
 	}
 	if o.PostureChecksUpdatePostureCheckHandler == nil {
 		unregistered = append(unregistered, "posture_checks.UpdatePostureCheckHandler")
@@ -3011,6 +3072,10 @@ func (o *ZitiEdgeManagementAPI) initHandlerCache() {
 	if o.handlers["DELETE"] == nil {
 		o.handlers["DELETE"] = make(map[string]http.Handler)
 	}
+	o.handlers["DELETE"]["/network-settings/{path}"] = network_setting.NewDeleteNetworkSetting(o.context, o.NetworkSettingDeleteNetworkSettingHandler)
+	if o.handlers["DELETE"] == nil {
+		o.handlers["DELETE"] = make(map[string]http.Handler)
+	}
 	o.handlers["DELETE"]["/posture-checks/{id}"] = posture_checks.NewDeletePostureCheck(o.context, o.PostureChecksDeletePostureCheckHandler)
 	if o.handlers["DELETE"] == nil {
 		o.handlers["DELETE"] = make(map[string]http.Handler)
@@ -3112,6 +3177,10 @@ func (o *ZitiEdgeManagementAPI) initHandlerCache() {
 		o.handlers["GET"] = make(map[string]http.Handler)
 	}
 	o.handlers["GET"]["/current-identity/mfa/recovery-codes"] = current_identity.NewDetailMfaRecoveryCodes(o.context, o.CurrentIdentityDetailMfaRecoveryCodesHandler)
+	if o.handlers["GET"] == nil {
+		o.handlers["GET"] = make(map[string]http.Handler)
+	}
+	o.handlers["GET"]["/network-settings/{path}"] = network_setting.NewDetailNetworkSetting(o.context, o.NetworkSettingDetailNetworkSettingHandler)
 	if o.handlers["GET"] == nil {
 		o.handlers["GET"] = make(map[string]http.Handler)
 	}
@@ -3367,6 +3436,10 @@ func (o *ZitiEdgeManagementAPI) initHandlerCache() {
 	if o.handlers["GET"] == nil {
 		o.handlers["GET"] = make(map[string]http.Handler)
 	}
+	o.handlers["GET"]["/network-settings"] = network_setting.NewListNetworkSettings(o.context, o.NetworkSettingListNetworkSettingsHandler)
+	if o.handlers["GET"] == nil {
+		o.handlers["GET"] = make(map[string]http.Handler)
+	}
 	o.handlers["GET"]["/posture-check-role-attribute-usage"] = role_attributes.NewListPostureCheckRoleAttributeUsage(o.context, o.RoleAttributesListPostureCheckRoleAttributeUsageHandler)
 	if o.handlers["GET"] == nil {
 		o.handlers["GET"] = make(map[string]http.Handler)
@@ -3531,6 +3604,10 @@ func (o *ZitiEdgeManagementAPI) initHandlerCache() {
 	if o.handlers["PATCH"] == nil {
 		o.handlers["PATCH"] = make(map[string]http.Handler)
 	}
+	o.handlers["PATCH"]["/network-settings"] = network_setting.NewPatchNetworkSettings(o.context, o.NetworkSettingPatchNetworkSettingsHandler)
+	if o.handlers["PATCH"] == nil {
+		o.handlers["PATCH"] = make(map[string]http.Handler)
+	}
 	o.handlers["PATCH"]["/posture-checks/{id}"] = posture_checks.NewPatchPostureCheck(o.context, o.PostureChecksPatchPostureCheckHandler)
 	if o.handlers["PATCH"] == nil {
 		o.handlers["PATCH"] = make(map[string]http.Handler)
@@ -3624,6 +3701,10 @@ func (o *ZitiEdgeManagementAPI) initHandlerCache() {
 		o.handlers["PUT"] = make(map[string]http.Handler)
 	}
 	o.handlers["PUT"]["/identities/{id}/trace"] = identity.NewUpdateIdentityTracing(o.context, o.IdentityUpdateIdentityTracingHandler)
+	if o.handlers["PUT"] == nil {
+		o.handlers["PUT"] = make(map[string]http.Handler)
+	}
+	o.handlers["PUT"]["/network-settings/{path}"] = network_setting.NewUpdateNetworkSetting(o.context, o.NetworkSettingUpdateNetworkSettingHandler)
 	if o.handlers["PUT"] == nil {
 		o.handlers["PUT"] = make(map[string]http.Handler)
 	}

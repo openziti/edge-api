@@ -58,6 +58,10 @@ type Version struct {
 	// capabilities
 	Capabilities []string `json:"capabilities"`
 
+	// Network Setting values keyed by Network Setting path. Only Network Settings published to the version endpoint appear. A caller that is not authenticated receives only the Network Settings published to anonymous callers. The JSON type of a value follows the type of its Network Setting. A list is an array. A duration is a string such as 30m0s.
+	//
+	NetworkSettings map[string]any `json:"networkSettings,omitempty"`
+
 	// revision
 	// Example: ea556fc18740
 	Revision string `json:"revision,omitempty"`

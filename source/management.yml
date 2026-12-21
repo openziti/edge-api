@@ -1,7 +1,7 @@
 ---
 swagger: '2.0'
 info:
-  version: 0.37.0
+  version: 0.38.0
   title: Ziti Edge Management
   description: OpenZiti Edge Management API
   contact:
@@ -279,6 +279,11 @@ paths:
     $ref: 'management/controller-settings.yml#/paths/controller-setting-id'
   '/controller-settings/{id}/effective':
     $ref: 'management/controller-settings.yml#/paths/controller-setting-id-effective'
+
+  '/network-settings':
+    $ref: 'management/network-settings.yml#/paths/network-settings'
+  '/network-settings/{path}':
+    $ref: 'management/network-settings.yml#/paths/network-settings-path'
 
   '/specs':
     $ref: 'shared/specs.yml#/paths/specs'

@@ -1,0 +1,294 @@
+---
+
+paths:
+  network-settings:
+    get:
+      summary: List Network Settings
+      description: >-
+        Retrieves every supported Network Setting with its description and the value in effect. A Network
+        Setting with no stored value is listed with its default. Requires admin access.
+      security:
+        - ztSession: [ ]
+        - oauth2: [ openid ]
+      tags:
+        - Network Setting
+      operationId: listNetworkSettings
+      parameters:
+        - $ref: '../shared/parameters.yml#/limit'
+        - $ref: '../shared/parameters.yml#/offset'
+        - $ref: '../shared/parameters.yml#/filter'
+      responses:
+        '200':
+          $ref: '#/responses/listNetworkSettings'
+        '401':
+          $ref: '../shared/standard-responses.yml#/responses/unauthorizedResponse'
+        '400':
+          $ref: '../shared/standard-responses.yml#/responses/badRequestResponse'
+        '429':
+          $ref: '../shared/standard-responses.yml#/responses/rateLimitedResponse'
+        '503':
+          $ref: '../shared/standard-responses.yml#/responses/serverUnavailableResponse'
+
+    patch:
+      summary: Update a set of Network Settings
+      description: >-
+        Stores a value for each Network Setting in the request. The values are validated together. If one
+        value is rejected, no value is stored. Requires admin access.
+      security:
+        - ztSession: [ ]
+        - oauth2: [ openid ]
+      tags:
+        - Network Setting
+      operationId: patchNetworkSettings
+      parameters:
+        - name: networkSettings
+          in: body
+          required: true
+          description: The values to store, keyed by Network Setting path
+          schema:
+            $ref: '#/definitions/networkSettingValues'
+      responses:
+        '200':
+          $ref: '../shared/standard-responses.yml#/responses/patchResponse'
+        '400':
+          $ref: '../shared/standard-responses.yml#/responses/badRequestResponse'
+        '401':
+          $ref: '../shared/standard-responses.yml#/responses/unauthorizedResponse'
+        '429':
+          $ref: '../shared/standard-responses.yml#/responses/rateLimitedResponse'
+        '503':
+          $ref: '../shared/standard-responses.yml#/responses/serverUnavailableResponse'
+
+  network-settings-path:
+    parameters:
+      - $ref: '#/parameters/path'
+    get:
+      summary: Retrieves a single Network Setting
+      description: Retrieves a single supported Network Setting by path. Requires admin access.
+      security:
+        - ztSession: [ ]
+        - oauth2: [ openid ]
+      tags:
+        - Network Setting
+      operationId: detailNetworkSetting
+      responses:
+        '200':
+          $ref: '#/responses/detailNetworkSetting'
+        '404':
+          $ref: '../shared/standard-responses.yml#/responses/notFoundResponse'
+        '401':
+          $ref: '../shared/standard-responses.yml#/responses/unauthorizedResponse'
+        '429':
+          $ref: '../shared/standard-responses.yml#/responses/rateLimitedResponse'
+        '503':
+          $ref: '../shared/standard-responses.yml#/responses/serverUnavailableResponse'
+
+    put:
+      summary: Update a Network Setting
+      description: >-
+        Stores a value for a Network Setting, replacing any value already stored. Requires admin access.
+      security:
+        - ztSession: [ ]
+        - oauth2: [ openid ]
+      tags:
+        - Network Setting
+      operationId: updateNetworkSetting
+      parameters:
+        - name: networkSetting
+          in: body
+          required: true
+          description: The value to store
+          schema:
+            $ref: '#/definitions/networkSettingUpdate'
+      responses:
+        '200':
+          $ref: '../shared/standard-responses.yml#/responses/updateResponse'
+        '400':
+          $ref: '../shared/standard-responses.yml#/responses/badRequestResponse'
+        '401':
+          $ref: '../shared/standard-responses.yml#/responses/unauthorizedResponse'
+        '404':
+          $ref: '../shared/standard-responses.yml#/responses/notFoundResponse'
+        '429':
+          $ref: '../shared/standard-responses.yml#/responses/rateLimitedResponse'
+        '503':
+          $ref: '../shared/standard-responses.yml#/responses/serverUnavailableResponse'
+
+    delete:
+      summary: Delete a stored Network Setting value
+      description: >-
+        Removes the stored value of a Network Setting. The Network Setting then uses its default. Deleting
+        a path with no stored value succeeds. Requires admin access.
+      security:
+        - ztSession: [ ]
+        - oauth2: [ openid ]
+      tags:
+        - Network Setting
+      operationId: deleteNetworkSetting
+      responses:
+        '200':
+          $ref: '../shared/standard-responses.yml#/responses/deleteResponse'
+        '400':
+          $ref: '../shared/standard-responses.yml#/responses/badRequestResponse'
+        '401':
+          $ref: '../shared/standard-responses.yml#/responses/unauthorizedResponse'
+        '429':
+          $ref: '../shared/standard-responses.yml#/responses/rateLimitedResponse'
+        '503':
+          $ref: '../shared/standard-responses.yml#/responses/serverUnavailableResponse'
+
+parameters:
+  path:
+    name: path
+    required: true
+    type: string
+    in: path
+    description: The dotted path of the Network Setting
+
+responses:
+  listNetworkSettings:
+    description: A list of Network Settings
+    headers:
+      WWW-Authenticate:
+        description: "Denotes different type of security token related information"
+        type: array
+        items:
+          type: string
+    schema:
+      $ref: '#/definitions/listNetworkSettingsEnvelope'
+  detailNetworkSetting:
+    description: A singular Network Setting resource
+    headers:
+      WWW-Authenticate:
+        description: "Denotes different type of security token related information"
+        type: array
+        items:
+          type: string
+    schema:
+      $ref: '#/definitions/detailNetworkSettingEnvelope'
+
+definitions:
+  listNetworkSettingsEnvelope:
+    type: object
+    required:
+      - meta
+      - data
+    properties:
+      meta:
+        $ref: '../shared/standard-responses.yml#/definitions/meta'
+      data:
+        $ref: '#/definitions/networkSettingList'
+  detailNetworkSettingEnvelope:
+    type: object
+    required:
+      - meta
+      - data
+    properties:
+      meta:
+        $ref: '../shared/standard-responses.yml#/definitions/meta'
+      data:
+        $ref: '#/definitions/networkSettingDetail'
+  networkSettingList:
+    description: An array of Network Setting resources
+    type: array
+    items:
+      $ref: '#/definitions/networkSettingDetail'
+  networkSettingTypeEnum:
+    type: string
+    enum:
+      - string
+      - int
+      - bool
+      - duration
+      - enum
+      - stringList
+      - intList
+      - boolList
+      - durationList
+      - enumList
+  networkSettingSourceEnum:
+    type: string
+    enum:
+      - stored
+      - default
+  networkSettingPublishToVersionEndpointEnum:
+    type: string
+    enum:
+      - DO_NOT_PUBLISH
+      - PUBLISH_TO_AUTHENTICATED
+      - PUBLISH_TO_ANONYMOUS
+  networkSettingDetail:
+    description: A Network Setting with its description and the value in effect
+    type: object
+    required:
+      - path
+      - type
+      - source
+    properties:
+      path:
+        description: The dotted path that names the Network Setting
+        type: string
+      type:
+        $ref: '#/definitions/networkSettingTypeEnum'
+      allowedValues:
+        description: The values an enum accepts. For a list, the values an item accepts.
+        type: array
+        items:
+          type: string
+      default:
+        description: The value in effect when none is stored
+      description:
+        type: string
+      supported:
+        x-omitempty: false
+        description: >-
+          False for a stored value whose path this controller does not support. Such a value is not
+          in effect and can be deleted.
+        type: boolean
+      restartRequired:
+        x-omitempty: false
+        description: True if a change takes effect only after a restart
+        type: boolean
+      secret:
+        x-omitempty: false
+        description: True if this resource reports the string <secret> in place of the value
+        type: boolean
+      publishToRouters:
+        x-omitempty: false
+        description: True if the value in effect is sent to routers
+        type: boolean
+      publishToVersionEndpoint:
+        $ref: '#/definitions/networkSettingPublishToVersionEndpointEnum'
+      value:
+        description: >-
+          The value in effect. The JSON type follows `type`. A list is an array. A duration is a string
+          such as 30m0s. A secret Network Setting reports the string <secret>.
+      source:
+        $ref: '#/definitions/networkSettingSourceEnum'
+      valid:
+        x-omitempty: false
+        description: False if the value in effect fails the validation of the Network Setting
+        type: boolean
+      updatedAt:
+        description: The time the stored value last changed. Absent when the source is default.
+        type: string
+        format: date-time
+        x-nullable: true
+      tags:
+        $ref: '../shared/base-entity.yml#/definitions/tags'
+  networkSettingUpdate:
+    description: A Network Setting update request
+    type: object
+    required:
+      - value
+    properties:
+      value:
+        description: >-
+          The value to store. The JSON type follows the type of the Network Setting. A list is an array.
+          A duration is a string such as 30m.
+      tags:
+        $ref: '../shared/base-entity.yml#/definitions/tags'
+  networkSettingValues:
+    description: Network Setting values keyed by path
+    type: object
+    additionalProperties: { }
