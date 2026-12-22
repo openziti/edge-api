@@ -70,6 +70,11 @@ type Version struct {
 	// Example: go1.13.5
 	RuntimeVersion string `json:"runtimeVersion,omitempty"`
 
+	// The SPIFFE trust domains of the network. The first trust domain is the controller's, subsequent values are additional domains.
+	//
+	// Example: ["network.example.com","earlier.example.com"]
+	TrustDomains []string `json:"trustDomains"`
+
 	// version
 	// Example: v0.9.0
 	Version string `json:"version,omitempty"`

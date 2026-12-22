@@ -44274,6 +44274,17 @@ func init() {
           "type": "string",
           "example": "go1.13.5"
         },
+        "trustDomains": {
+          "description": "The SPIFFE trust domains of the network. The first trust domain is the controller's, subsequent values are additional domains.\n",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "example": [
+            "network.example.com",
+            "earlier.example.com"
+          ]
+        },
         "version": {
           "type": "string",
           "example": "v0.9.0"
@@ -88682,6 +88693,17 @@ func init() {
         "runtimeVersion": {
           "type": "string",
           "example": "go1.13.5"
+        },
+        "trustDomains": {
+          "description": "The SPIFFE trust domains of the network. The first trust domain is the controller's, subsequent values are additional domains.\n",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "example": [
+            "network.example.com",
+            "earlier.example.com"
+          ]
         },
         "version": {
           "type": "string",

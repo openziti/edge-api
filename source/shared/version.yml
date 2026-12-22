@@ -121,6 +121,14 @@ definitions:
           30m0s.
         type: object
         additionalProperties: { }
+      trustDomains:
+        description: >
+          The SPIFFE trust domains of the network. The first trust domain is
+          the controller's, subsequent values are additional domains.
+        type: array
+        items:
+          type: string
+        example: [ 'network.example.com', 'earlier.example.com' ]
   capabilities:
     type: string
     enum:

@@ -29916,6 +29916,15 @@ definitions:
             runtimeVersion:
                 example: go1.13.5
                 type: string
+            trustDomains:
+                description: |
+                    The SPIFFE trust domains of the network. The first trust domain is the controller's, subsequent values are additional domains.
+                example:
+                    - network.example.com
+                    - earlier.example.com
+                items:
+                    type: string
+                type: array
             version:
                 example: v0.9.0
                 type: string
