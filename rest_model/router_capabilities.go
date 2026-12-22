@@ -68,6 +68,9 @@ const (
 
 	// RouterCapabilitiesBINDSUCCESS captures enum value "BIND_SUCCESS"
 	RouterCapabilitiesBINDSUCCESS RouterCapabilities = "BIND_SUCCESS"
+
+	// RouterCapabilitiesE2EE captures enum value "E2EE"
+	RouterCapabilitiesE2EE RouterCapabilities = "E2EE"
 )
 
 // for schema
@@ -75,7 +78,7 @@ var routerCapabilitiesEnum []any
 
 func init() {
 	var res []RouterCapabilities
-	if err := json.Unmarshal([]byte(`["MULTI_CHANNEL","SERVICE_SUBSCRIPTIONS","CONNECT_V2","POSTURE_CHECKS","BIND_SUCCESS"]`), &res); err != nil {
+	if err := json.Unmarshal([]byte(`["MULTI_CHANNEL","SERVICE_SUBSCRIPTIONS","CONNECT_V2","POSTURE_CHECKS","BIND_SUCCESS","E2EE"]`), &res); err != nil {
 		panic(err)
 	}
 	for _, v := range res {

@@ -127,6 +127,7 @@ definitions:
       - OIDC_AUTH
       - HA_CONTROLLER
       - OIDC_AUTH_WITH_CSR
+      - E2EE
   apiVersion:
     type: object
     required:

@@ -25421,6 +25421,7 @@ definitions:
             - OIDC_AUTH
             - HA_CONTROLLER
             - OIDC_AUTH_WITH_CSR
+            - E2EE
         type: string
     commonEdgeRouterProperties:
         properties:
@@ -29053,6 +29054,7 @@ definitions:
             - CONNECT_V2
             - POSTURE_CHECKS
             - BIND_SUCCESS
+            - E2EE
         type: string
     routerCreate:
         properties:

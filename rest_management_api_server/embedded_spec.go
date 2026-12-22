@@ -37650,7 +37650,8 @@ func init() {
       "enum": [
         "OIDC_AUTH",
         "HA_CONTROLLER",
-        "OIDC_AUTH_WITH_CSR"
+        "OIDC_AUTH_WITH_CSR",
+        "E2EE"
       ]
     },
     "commonEdgeRouterProperties": {
@@ -43000,7 +43001,8 @@ func init() {
         "SERVICE_SUBSCRIPTIONS",
         "CONNECT_V2",
         "POSTURE_CHECKS",
-        "BIND_SUCCESS"
+        "BIND_SUCCESS",
+        "E2EE"
       ]
     },
     "routerCreate": {
@@ -82046,7 +82048,8 @@ func init() {
       "enum": [
         "OIDC_AUTH",
         "HA_CONTROLLER",
-        "OIDC_AUTH_WITH_CSR"
+        "OIDC_AUTH_WITH_CSR",
+        "E2EE"
       ]
     },
     "commonEdgeRouterProperties": {
@@ -87402,7 +87405,8 @@ func init() {
         "SERVICE_SUBSCRIPTIONS",
         "CONNECT_V2",
         "POSTURE_CHECKS",
-        "BIND_SUCCESS"
+        "BIND_SUCCESS",
+        "E2EE"
       ]
     },
     "routerCreate": {

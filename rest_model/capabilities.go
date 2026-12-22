@@ -62,6 +62,9 @@ const (
 
 	// CapabilitiesOIDCAUTHWITHCSR captures enum value "OIDC_AUTH_WITH_CSR"
 	CapabilitiesOIDCAUTHWITHCSR Capabilities = "OIDC_AUTH_WITH_CSR"
+
+	// CapabilitiesE2EE captures enum value "E2EE"
+	CapabilitiesE2EE Capabilities = "E2EE"
 )
 
 // for schema
@@ -69,7 +72,7 @@ var capabilitiesEnum []any
 
 func init() {
 	var res []Capabilities
-	if err := json.Unmarshal([]byte(`["OIDC_AUTH","HA_CONTROLLER","OIDC_AUTH_WITH_CSR"]`), &res); err != nil {
+	if err := json.Unmarshal([]byte(`["OIDC_AUTH","HA_CONTROLLER","OIDC_AUTH_WITH_CSR","E2EE"]`), &res); err != nil {
 		panic(err)
 	}
 	for _, v := range res {
