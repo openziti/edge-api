@@ -47,7 +47,7 @@ type ServiceCreate struct {
 	// configs
 	Configs []string `json:"configs"`
 
-	// Describes whether connections must support end-to-end encryption on both sides of the connection.
+	// Deprecated. Whether Legacy E2EE circuits to the service must be encrypted.
 	// Required: true
 	EncryptionRequired *bool `json:"encryptionRequired"`
 

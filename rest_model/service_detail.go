@@ -54,7 +54,7 @@ type ServiceDetail struct {
 	// Required: true
 	Configs []string `json:"configs"`
 
-	// Describes whether connections must support end-to-end encryption on both sides of the connection. Read-only property, set at create.
+	// Deprecated. Whether Legacy E2EE circuits to the service must be encrypted. Read-only property, set at create.
 	// Required: true
 	EncryptionRequired *bool `json:"encryptionRequired"`
 

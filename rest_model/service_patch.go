@@ -46,7 +46,7 @@ type ServicePatch struct {
 	// configs
 	Configs []string `json:"configs"`
 
-	// Describes whether connections must support end-to-end encryption on both sides of the connection. Read-only property, set at create.
+	// Deprecated. Whether Legacy E2EE circuits to the service must be encrypted. Read-only property, set at create.
 	EncryptionRequired bool `json:"encryptionRequired,omitempty"`
 
 	// max idle time millis

@@ -10478,7 +10478,7 @@ func init() {
               }
             },
             "encryptionRequired": {
-              "description": "Describes whether connections must support end-to-end encryption on both sides of the connection. Read-only property, set at create.",
+              "description": "Deprecated. Whether Legacy E2EE circuits to the service must be encrypted. Read-only property, set at create.",
               "type": "boolean"
             },
             "maxIdleTimeMillis": {
@@ -10533,7 +10533,7 @@ func init() {
           }
         },
         "encryptionRequired": {
-          "description": "Describes whether connections must support end-to-end encryption on both sides of the connection. Read-only property, set at create.",
+          "description": "Deprecated. Whether Legacy E2EE circuits to the service must be encrypted. Read-only property, set at create.",
           "type": "boolean"
         },
         "maxIdleTimeMillis": {
@@ -10569,7 +10569,7 @@ func init() {
           }
         },
         "encryptionRequired": {
-          "description": "Describes whether connections must support end-to-end encryption on both sides of the connection. Read-only property, set at create.",
+          "description": "Deprecated. Whether Legacy E2EE circuits to the service must be encrypted. Read-only property, set at create.",
           "type": "boolean"
         },
         "maxIdleTimeMillis": {
@@ -21457,7 +21457,7 @@ func init() {
               }
             },
             "encryptionRequired": {
-              "description": "Describes whether connections must support end-to-end encryption on both sides of the connection. Read-only property, set at create.",
+              "description": "Deprecated. Whether Legacy E2EE circuits to the service must be encrypted. Read-only property, set at create.",
               "type": "boolean"
             },
             "maxIdleTimeMillis": {
@@ -21512,7 +21512,7 @@ func init() {
           }
         },
         "encryptionRequired": {
-          "description": "Describes whether connections must support end-to-end encryption on both sides of the connection. Read-only property, set at create.",
+          "description": "Deprecated. Whether Legacy E2EE circuits to the service must be encrypted. Read-only property, set at create.",
           "type": "boolean"
         },
         "maxIdleTimeMillis": {
@@ -21548,7 +21548,7 @@ func init() {
           }
         },
         "encryptionRequired": {
-          "description": "Describes whether connections must support end-to-end encryption on both sides of the connection. Read-only property, set at create.",
+          "description": "Deprecated. Whether Legacy E2EE circuits to the service must be encrypted. Read-only property, set at create.",
           "type": "boolean"
         },
         "maxIdleTimeMillis": {
