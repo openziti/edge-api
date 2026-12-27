@@ -15,7 +15,7 @@ info:
         name: Apache 2.0
         url: https://www.apache.org/licenses/LICENSE-2.0.html
     title: Ziti Edge Client
-    version: 0.37.0
+    version: 0.38.0
 host: demo.ziti.dev
 basePath: /edge/client/v1
 paths:
@@ -5716,6 +5716,11 @@ definitions:
                 audience:
                     type: string
                     x-nullable: true
+                authorizeParams:
+                    additionalProperties:
+                        type: string
+                    description: Additional query parameters for the authorize request to the external provider, for example access_type=offline. Allowed names are access_type and prompt. The client API returns them without authentication and they appear in the browser URL, so they must not contain secrets.
+                    type: object
                 clientId:
                     type: string
                     x-nullable: true

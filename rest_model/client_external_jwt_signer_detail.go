@@ -48,6 +48,9 @@ type ClientExternalJWTSignerDetail struct {
 	// audience
 	Audience *string `json:"audience,omitempty"`
 
+	// Additional query parameters for the authorize request to the external provider, for example access_type=offline. Allowed names are access_type and prompt. The client API returns them without authentication and they appear in the browser URL, so they must not contain secrets.
+	AuthorizeParams map[string]string `json:"authorizeParams,omitempty"`
+
 	// client Id
 	ClientID *string `json:"clientId,omitempty"`
 
@@ -89,6 +92,8 @@ func (m *ClientExternalJWTSignerDetail) UnmarshalJSON(raw []byte) error {
 	var dataAO1 struct {
 		Audience *string `json:"audience,omitempty"`
 
+		AuthorizeParams map[string]string `json:"authorizeParams,omitempty"`
+
 		ClientID *string `json:"clientId,omitempty"`
 
 		EnrollToCertEnabled bool `json:"enrollToCertEnabled,omitempty"`
@@ -110,6 +115,8 @@ func (m *ClientExternalJWTSignerDetail) UnmarshalJSON(raw []byte) error {
 	}
 
 	m.Audience = dataAO1.Audience
+
+	m.AuthorizeParams = dataAO1.AuthorizeParams
 
 	m.ClientID = dataAO1.ClientID
 
@@ -142,6 +149,8 @@ func (m ClientExternalJWTSignerDetail) MarshalJSON() ([]byte, error) {
 	var dataAO1 struct {
 		Audience *string `json:"audience,omitempty"`
 
+		AuthorizeParams map[string]string `json:"authorizeParams,omitempty"`
+
 		ClientID *string `json:"clientId,omitempty"`
 
 		EnrollToCertEnabled bool `json:"enrollToCertEnabled,omitempty"`
@@ -160,6 +169,8 @@ func (m ClientExternalJWTSignerDetail) MarshalJSON() ([]byte, error) {
 	}
 
 	dataAO1.Audience = m.Audience
+
+	dataAO1.AuthorizeParams = m.AuthorizeParams
 
 	dataAO1.ClientID = m.ClientID
 

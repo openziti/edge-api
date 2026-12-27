@@ -64,7 +64,7 @@ func init() {
       "name": "Apache 2.0",
       "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
     },
-    "version": "0.37.0"
+    "version": "0.38.0"
   },
   "host": "demo.ziti.dev",
   "basePath": "/edge/client/v1",
@@ -8380,6 +8380,13 @@ func init() {
               "type": "string",
               "x-nullable": true
             },
+            "authorizeParams": {
+              "description": "Additional query parameters for the authorize request to the external provider, for example access_type=offline. Allowed names are access_type and prompt. The client API returns them without authentication and they appear in the browser URL, so they must not contain secrets.",
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
             "clientId": {
               "type": "string",
               "x-nullable": true
@@ -10940,7 +10947,7 @@ func init() {
       "name": "Apache 2.0",
       "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
     },
-    "version": "0.37.0"
+    "version": "0.38.0"
   },
   "host": "demo.ziti.dev",
   "basePath": "/edge/client/v1",
@@ -19337,6 +19344,13 @@ func init() {
             "audience": {
               "type": "string",
               "x-nullable": true
+            },
+            "authorizeParams": {
+              "description": "Additional query parameters for the authorize request to the external provider, for example access_type=offline. Allowed names are access_type and prompt. The client API returns them without authentication and they appear in the browser URL, so they must not contain secrets.",
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
             },
             "clientId": {
               "type": "string",
